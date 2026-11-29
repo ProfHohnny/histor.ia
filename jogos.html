@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Jogos · Histór.IA</title>
+  <meta name="description" content="Jogos sobre a história de Jaú: pilote o hidroavião Jahú na travessia do Atlântico de 1927 e viva O Milagre de Potunduva, uma visual novel sobre Frei Galvão.">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="css/styleindex.css" rel="stylesheet">
+  <link href="css/jogos.css" rel="stylesheet">
+  <link href="css/vn.css" rel="stylesheet">
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg sticky-top" aria-label="Navegação principal">
+  <div class="container">
+    <a class="navbar-brand marca" href="index.html">Histór<span>.IA</span></a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu" aria-controls="menu" aria-expanded="false" aria-label="Abrir menu">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="menu">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item"><a class="nav-link" href="index.html">Início</a></li>
+        <li class="nav-item"><a class="nav-link active" aria-current="page" href="jogos.html">Jogos</a></li>
+        <li class="nav-item"><a class="nav-link" href="museus.html">Museus</a></li>
+        <li class="nav-item"><a class="nav-link" href="vozes.html">Vozes de Jahu</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<main>
+
+<header class="abertura" id="jogos">
+  <div class="container">
+    <div class="placa-estacao">
+      <h1 class="nome">Jogos</h1>
+      <p class="lema">Aprenda jogando a história de Jaú</p>
+    </div>
+    <div class="row texto">
+      <div class="col-lg-7">
+        <p class="titulo sinal">Dois jogos para viver a história de Jaú</p>
+        <p class="lead">Pilote o hidroavião de João Ribeiro de Barros na travessia do Atlântico, em 1927, ou acompanhe, numa visual novel, a tradição do Milagre de Potunduva, às margens do Tietê. Em cada um, o que vem da história, do contexto e da tradição vem identificado.</p>
+      </div>
+      <div class="col-lg-5 d-flex align-items-start align-items-lg-end justify-content-lg-end">
+        <div class="d-flex flex-wrap gap-3"><a class="btn btn-azul" href="#travessia">Travessia do Jahú</a><a class="btn btn-linha" href="#milagre">O Milagre de Potunduva</a></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section class="secao secao-clara" id="travessia">
+  <div class="container">
+    <h2>Travessia do Jahú</h2>
+    <p class="intro">De Cabo Verde a Fernando de Noronha, em abril de 1927.</p>
+
+    <div class="jogo" id="jogo">
+      <div class="hud" aria-label="Painel de instrumentos">
+        <div class="so-fallback">
+          <span class="rotulo">Combustível</span>
+          <div class="barra" role="progressbar" aria-label="Combustível" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100"><i id="h-comb"></i></div>
+        </div>
+        <div>
+          <span class="rotulo">Casco</span>
+          <span class="valor" id="h-casco" aria-label="Integridade do casco">●●●●</span>
+        </div>
+        <div class="so-fallback">
+          <span class="rotulo">Percurso</span>
+          <div class="barra prog" role="presentation"><i id="h-prog"></i></div>
+        </div>
+        <div>
+          <span class="rotulo">Objetos</span>
+          <span class="valor" id="h-obj">0/7</span>
+        </div>
+        <div>
+          <span class="rotulo">Pontos</span>
+          <span class="valor" id="h-pts">0</span>
+        </div>
+      </div>
+
+      <div class="palco">
+        <canvas id="tela" width="960" height="540" role="img" aria-label="Tela do jogo: o hidroavião Jahú voando sobre o oceano"></canvas>
+        <button class="btn btn-pausa" id="btn-pausar" type="button" aria-label="Pausar o jogo">❚❚</button>
+        <div class="descoberta" id="descoberta" role="status" aria-live="polite" hidden>✦ NOVA DESCOBERTA</div>
+
+        <div class="tela-cheia" id="ov-inicio">
+          <div class="caixa">
+            <h3>Pilote o Jahú</h3>
+            <p>Cruze o Atlântico Sul antes que o combustível acabe. Quanto mais você sobe, mais gasta. Quanto mais baixo, mais perto da água.</p>
+            <div class="teclas">
+              <span><kbd>W</kbd> <kbd>↑</kbd> sobe</span>
+              <span><kbd>S</kbd> <kbd>↓</kbd> desce</span>
+              <span><kbd>P</kbd> pausa</span>
+            </div>
+            <div class="acoes">
+              <button class="btn btn-azul" id="btn-jogar" type="button">Decolar</button>
+              <button class="btn btn-linha-clara abrir-diario" type="button">Diário de bordo</button>
+              <button class="btn btn-linha-clara btn-som" type="button">Som: ligado</button>
+            </div>
+            <p class="mt-3 mb-0">Recorde: <strong id="rec-inicio">0</strong> pontos</p>
+          </div>
+        </div>
+
+        <div class="tela-cheia" id="ov-pausa" hidden>
+          <div class="caixa">
+            <h3>Jogo pausado</h3>
+            <div class="acoes">
+              <button class="btn btn-azul" id="btn-retomar" type="button">Continuar voo</button>
+              <button class="btn btn-linha-clara abrir-diario" type="button">Diário de bordo</button>
+              <button class="btn btn-linha-clara btn-som" type="button">Som: ligado</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="tela-cheia" id="ov-fim" hidden>
+          <div class="caixa">
+            <h3 id="fim-titulo"></h3>
+            <p id="fim-texto"></p>
+            <div class="placar">
+              <div><span>Distância percorrida</span><span id="p-dist"></span></div>
+              <div><span>Combustível economizado</span><span id="p-comb"></span></div>
+              <div><span>Objetos históricos</span><span id="p-obj"></span></div>
+              <div><span>Tempo de conclusão</span><span id="p-tempo"></span></div>
+              <div class="total"><span>Total</span><span id="p-total"></span></div>
+            </div>
+            <p id="p-rec"></p>
+            <div id="fim-achados-box" hidden>
+              <p class="mb-1">Você encontrou:</p>
+              <ul class="achados" id="fim-achados"></ul>
+            </div>
+            <div class="acoes">
+              <button class="btn btn-azul" id="btn-jogar-fim" type="button">Voar de novo</button>
+              <button class="btn btn-linha-clara abrir-diario" type="button">Diário de bordo</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="tela-cheia rolavel" id="ov-diario" hidden>
+          <div class="caixa caixa-larga" role="dialog" aria-modal="true" aria-labelledby="diario-titulo">
+            <h3 id="diario-titulo">Diário de bordo</h3>
+            <p><strong id="diario-n">0 de 7</strong> objetos encontrados. Cada descoberta fica salva neste navegador.</p>
+            <div id="diario-lista"></div>
+            <h4 class="sub-diario">Sobre a viagem</h4>
+            <div id="diario-viagem"></div>
+            <div class="acoes">
+              <button class="btn btn-azul" id="btn-diario-fechar" type="button">Fechar</button>
+              <button class="link-discreto" id="btn-diario-limpar" type="button">Apagar registros</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="rodape-jogo">
+        <button class="btn btn-linha-clara abrir-diario" type="button">Diário de bordo <span id="diario-fora-n">0/7</span></button>
+        <span class="dica-teclas">W/S ou setas · P pausa</span>
+      </div>
+
+      <div class="toque" aria-label="Controles de toque">
+        <button id="t-up" type="button">Subir</button>
+        <button id="t-down" type="button">Descer</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="secao" id="milagre">
+  <div class="container">
+    <h2>O Milagre de Potunduva</h2>
+    <p class="intro">Visual novel · 6 capítulos · 25 a 35 minutos · Brasil, início do século XIX</p>
+    <div class="row g-5">
+      <div class="col-lg-8">
+        <div id="vn" class="vn"></div>
+        <p class="dica">Clique, toque ou use Espaço para avançar · 1, 2 e 3 escolhem · C abre o Caderno · L abre o histórico · Esc abre o menu</p>
+      </div>
+      <div class="col-lg-4">
+        <h3 class="ficha-titulo">Sobre o jogo</h3>
+        <p>Em Potunduva, distrito de Jaú, conta-se que Frei Galvão, estando em São Paulo, apareceu a um mestre de monção ferido de morte às margens do Tietê. O jogo conta essa tradição pelos olhos de Tomé, um jovem remeiro criado para a história.</p>
+        <p>As informações aparecem como fichas no Caderno do Historiador, cada uma com um selo: <strong>documentada</strong>, <strong>contexto histórico</strong>, <strong>tradição</strong> ou <strong>criada para o jogo</strong>. A bilocação é apresentada como tradição religiosa, com respeito à fé e com espaço para pensar.</p>
+        <p class="dica">O visual e o som são provisórios e serão trocados por arte e áudio finais.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="secao" id="como-jogar">
+  <div class="container">
+    <div class="row gx-5 gy-5">
+      <div class="col-lg-6">
+        <h2>Como jogar</h2>
+        <ul class="regras mt-3">
+          <li><strong>Altitude.</strong> Use as setas ou W e S. No celular, os botões sob a tela. Sem comando, o avião afunda devagar.</li>
+          <li><strong>Painel.</strong> É o único aviso durante o voo: combustível, distância estimada em quilômetros, velocidade, horizonte artificial e, ao lado do avião vermelho, quatro barras que mostram o casco.</li>
+          <li><strong>Combustível.</strong> Ele acaba aos poucos, e mais rápido quando você sobe ou enfrenta turbulência. Pegue os galões vermelhos.</li>
+          <li><strong>Obstáculos.</strong> Nuvens de tempestade e pássaros danificam o casco. Tocar na água também. São quatro pontos de casco.</li>
+          <li><strong>Chegada.</strong> Ao alcançar Fernando de Noronha, o avião entra na ilha e a pontuação aparece.</li>
+          <li><strong>Turbulência.</strong> Em alguns trechos o avião balança e perde velocidade.</li>
+          <li><strong>Objetos históricos.</strong> Os círculos amarelos escondem peças da viagem de 1927. Ao pegar um, o jogo faz um brilho dourado e um som, e o texto histórico é registrado no diário de bordo, que você abre pelo botão sob a tela ou pelo menu de pausa.</li>
+        </ul>
+      </div>
+      <div class="col-lg-6">
+        <h2>Pontuação</h2>
+        <dl class="pontuacao mt-3">
+          <div><dt>Distância</dt><dd>Até 1.000 pontos, de acordo com o trecho percorrido.</dd></div>
+          <div><dt>Combustível</dt><dd>6 pontos por ponto de combustível que sobrar na chegada.</dd></div>
+          <div><dt>Objetos</dt><dd>150 pontos por objeto histórico, num total de sete.</dd></div>
+          <div><dt>Tempo</dt><dd>Bônus para quem chega mais rápido. Batidas e turbulência atrasam o avião.</dd></div>
+        </dl>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="secao secao-clara" id="em-breve">
+  <div class="container">
+    <h2>Mais jogos</h2>
+    <p class="intro">A página de jogos vai crescer. Os próximos ainda estão em planejamento.</p>
+    <div>
+      <div class="rota"><div><h3>Quiz de Jaú</h3><p>Perguntas sobre a fundação, as personalidades e o calçado.</p></div><span class="pendente">Em breve</span></div>
+      <div class="rota"><div><h3>Memória com fotos antigas</h3><p>Pares de imagens do acervo da cidade.</p></div><span class="pendente">Em breve</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="secao" id="explorar">
+  <div class="container">
+    <h2>Continue explorando</h2>
+    <div class="mt-4">
+      <div class="rota">
+        <div><h3>Museu</h3><p>Veja o Jahú em 3D e conheça cada parte do hidroavião.</p></div>
+        <a class="btn btn-linha" href="museus.html">Visitar</a>
+      </div>
+      <div class="rota">
+        <div><h3>A história de Jaú</h3><p>A linha do tempo completa, de 1853 até hoje.</p></div>
+        <a class="btn btn-linha" href="index.html#linha-do-tempo">Ler</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="container">
+    <p class="marca">Histór<span>.IA</span></p>
+    <p>O jogo é uma recriação simplificada, e a distância do painel é uma estimativa em linha reta entre Cabo Verde e Fernando de Noronha (cerca de 2.300 km). Os fatos mostrados durante o voo vêm de fontes como a Assembleia Legislativa do Estado de São Paulo e a revista Apartes, da Câmara Municipal de São Paulo.</p>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="js/travessia.js"></script>
+<script src="js/vn/arte.js"></script>
+<script src="js/vn/audio.js"></script>
+<script src="js/vn/roteiro.js"></script>
+<script src="js/vn/motor.js"></script>
+</body>
+</html>

@@ -1,0 +1,1076 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Museu · Histór.IA</title>
+
+    <meta name="description" content="Museu virtual de Jaú: o hidroavião Jahú e a estátua de Frei Galvão em 3D, com a história de cada peça.">
+
+    <!-- Bootstrap -->
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+        rel="stylesheet">
+
+    <!-- Estilos do projeto -->
+    <link href="css/styleindex.css" rel="stylesheet">
+    <link href="css/museus.css" rel="stylesheet">
+
+    <!-- Google Model Viewer -->
+    <script
+        type="module"
+        src="https://cdn.jsdelivr.net/npm/@google/model-viewer@3.5.0/dist/model-viewer.min.js">
+    </script>
+
+    <style>
+        /* Ajustes adicionais dos modelos 3D */
+
+        .visor {
+            width: 100%;
+            min-width: 0;
+            position: relative;
+            overflow: hidden;
+            border-radius: 24px;
+            background: #DDE4F0;
+            isolation: isolate;
+        }
+
+        .visor model-viewer {
+            display: block;
+            width: 100%;
+            height: clamp(480px, 55vw, 700px);
+            background: transparent;
+            --poster-color: transparent;
+            --progress-bar-color: var(--azul);
+            --progress-bar-height: 4px;
+        }
+
+        .visor .aviso {
+            position: absolute;
+            bottom: 1rem;
+            left: 1rem;
+            right: 1rem;
+            z-index: 2;
+            background: var(--noite);
+            color: var(--branco);
+            padding: 1rem;
+            border-radius: 16px;
+            line-height: 1.5;
+        }
+
+        .visor .aviso[hidden] {
+            display: none;
+        }
+
+        .visor .aviso code {
+            color: var(--amarelo);
+        }
+
+        @media (max-width: 991.98px) {
+            .visor model-viewer {
+                height: 560px;
+            }
+        }
+
+        @media (max-width: 575.98px) {
+            .visor {
+                border-radius: 18px;
+            }
+
+            .visor model-viewer {
+                height: 430px;
+            }
+        }
+    </style>
+
+</head>
+
+<body>
+
+<!-- =====================================
+     NAVEGAÇÃO
+===================================== -->
+
+<nav class="navbar navbar-expand-lg sticky-top" aria-label="Navegação principal">
+
+    <div class="container">
+
+        <a class="navbar-brand marca" href="index.html">
+            Histór<span>.IA</span>
+        </a>
+
+        <button
+            class="navbar-toggler"
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#menu"
+            aria-controls="menu"
+            aria-expanded="false"
+            aria-label="Abrir menu">
+
+            <span class="navbar-toggler-icon"></span>
+
+        </button>
+
+        <div class="collapse navbar-collapse" id="menu">
+
+            <ul class="navbar-nav ms-auto">
+
+                <li class="nav-item">
+                    <a class="nav-link" href="index.html">Início</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="jogos.html">Jogos</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link active" aria-current="page" href="museus.html">Museus</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="vozes.html">Vozes de Jahu</a>
+                </li>
+
+            </ul>
+
+        </div>
+
+    </div>
+
+</nav>
+
+
+<main>
+
+<!-- =====================================
+     ABERTURA
+===================================== -->
+
+<header class="abertura">
+
+    <div class="container">
+
+        <div class="placa-estacao">
+
+            <h1 class="nome">Museu</h1>
+
+            <p class="lema">
+                Acervo virtual de Jaú · 2 peças em 3D
+            </p>
+
+        </div>
+
+        <div class="row texto">
+
+            <div class="col-lg-7">
+
+                <p class="titulo sinal">
+                    Duas peças da história de Jaú para girar na tela
+                </p>
+
+                <p class="lead">
+                    O hidroavião que cruzou o Atlântico em 1927 e a
+                    estátua de Frei Galvão, o primeiro santo nascido
+                    no Brasil. Arraste para girar, aproxime com a roda
+                    do mouse ou com os dedos e use os botões para ler
+                    o que cada parte da peça conta.
+                </p>
+
+            </div>
+
+            <div class="col-lg-5 d-flex align-items-start align-items-lg-end justify-content-lg-end">
+
+                <div class="d-flex flex-wrap gap-3">
+
+                    <a class="btn btn-azul" href="#sala-jahu">
+                        Ver o hidroavião
+                    </a>
+
+                    <a class="btn btn-linha" href="#sala-galvao">
+                        Ver a estátua
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</header>
+
+
+<!-- =====================================
+     ACERVO
+===================================== -->
+
+<section class="secao" id="acervo">
+
+    <div class="container">
+
+        <h2>O acervo</h2>
+
+        <p class="intro">
+            Por enquanto, duas peças. Outras entram aos poucos.
+        </p>
+
+        <div>
+
+            <div class="rota">
+
+                <div>
+                    <h3>Hidroavião Jahú</h3>
+
+                    <p>
+                        Savoia-Marchetti S.55, 1926–1927.
+                        A aeronave com que João Ribeiro de Barros
+                        cruzou o Atlântico Sul.
+                    </p>
+                </div>
+
+                <a class="btn btn-linha" href="#sala-jahu">
+                    Ver em 3D
+                </a>
+
+            </div>
+
+            <div class="rota">
+
+                <div>
+                    <h3>Estátua de Frei Galvão</h3>
+
+                    <p>
+                        O primeiro santo brasileiro e a ligação dele
+                        com Potunduva, distrito de Jaú.
+                    </p>
+                </div>
+
+                <a class="btn btn-linha" href="#sala-galvao">
+                    Ver em 3D
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================
+     SALA 1 - HIDROAVIÃO JAHÚ
+===================================== -->
+
+<section class="secao secao-clara" id="sala-jahu">
+
+    <div class="container">
+
+        <h2>Hidroavião Jahú</h2>
+
+        <p class="intro">
+            Savoia-Marchetti S.55 · Itália, 1926 · travessia de 1926–1927
+        </p>
+
+        <div class="row g-5">
+
+            <!-- VISOR 3D -->
+
+            <div class="col-lg-7">
+
+                <div class="visor">
+
+                    <model-viewer
+                        id="modelo-jahu"
+                        src="assets/modelos/hidroaviao-jahu.glb"
+                        alt="Modelo 3D do hidroavião Jahú, um Savoia-Marchetti S.55 de casco duplo"
+                        camera-controls
+                        touch-action="pan-y"
+                        auto-rotate
+                        auto-rotate-delay="5000"
+                        rotation-per-second="15deg"
+                        shadow-intensity="0.5"
+                        exposure="1"
+                        environment-image="neutral"
+                        interaction-prompt="auto"
+                        loading="eager"
+                        reveal="auto"
+                        ar
+                        ar-modes="webxr scene-viewer quick-look"
+                        >
+
+                        <button
+                            slot="ar-button"
+                            class="btn btn-azul"
+                            style="position:absolute;right:1rem;top:1rem;font-size:.95rem;padding:.45rem 1.1rem">
+
+                            Ver no seu espaço
+
+                        </button>
+
+                    </model-viewer>
+
+                    <div class="aviso" hidden>
+                        Não foi possível carregar o modelo 3D.
+                        Verifique o arquivo
+                        <code>assets/modelos/hidroaviao-jahu.glb</code>.
+                    </div>
+
+                </div>
+
+                <p class="dica">
+                    Arraste para girar · role ou use dois dedos para aproximar ·
+                    no celular, o botão no canto coloca a peça no ambiente
+                    em realidade aumentada.
+                </p>
+
+
+                <!-- BOTÕES DE VISUALIZAÇÃO -->
+
+                <div class="vistas" role="group" aria-label="Partes do hidroavião">
+
+                    <button class="vista"
+                        type="button"
+                        aria-pressed="true"
+                        data-alvo="modelo-jahu"
+                        data-orbit="auto auto auto"
+                        data-legenda="j-geral">
+                        Visão geral
+                    </button>
+
+                    <button class="vista"
+                        type="button"
+                        aria-pressed="false"
+                        data-alvo="modelo-jahu"
+                        data-orbit="90deg 80deg auto"
+                        data-legenda="j-casco">
+                        Casco duplo
+                    </button>
+
+                    <button class="vista"
+                        type="button"
+                        aria-pressed="false"
+                        data-alvo="modelo-jahu"
+                        data-orbit="0deg 70deg auto"
+                        data-legenda="j-motores">
+                        Motores
+                    </button>
+
+                    <button class="vista"
+                        type="button"
+                        aria-pressed="false"
+                        data-alvo="modelo-jahu"
+                        data-orbit="180deg 75deg auto"
+                        data-legenda="j-cauda">
+                        Cauda
+                    </button>
+
+                    <button class="vista"
+                        type="button"
+                        aria-pressed="false"
+                        data-alvo="modelo-jahu"
+                        data-orbit="50deg 60deg auto"
+                        data-legenda="j-cor">
+                        Cor e matrícula
+                    </button>
+
+                </div>
+
+
+                <!-- LEGENDAS -->
+
+                <div class="legenda" id="j-geral">
+
+                    <h3>Visão geral</h3>
+
+                    <p>
+                        Um hidroavião de madeira, com mais de quatro toneladas,
+                        feito na Itália para pousar e decolar na água.
+                        Era um avião usado, em estado precário, quando
+                        João Ribeiro de Barros o comprou.
+                    </p>
+
+                </div>
+
+                <div class="legenda" id="j-casco" hidden>
+
+                    <h3>Casco duplo</h3>
+
+                    <p>
+                        O S.55 tem dois cascos em forma de barco ligados
+                        pela asa. É essa característica que o distingue
+                        de outros hidroaviões da época.
+                    </p>
+
+                </div>
+
+                <div class="legenda" id="j-motores" hidden>
+
+                    <h3>Motores</h3>
+
+                    <p>
+                        Os dois motores V-12 ficam em linha, sobre a asa,
+                        um puxando e outro empurrando. O S.55 de série
+                        usava motores Isotta Fraschini de cerca de
+                        500 cavalos. Em Cabo Verde, a tripulação precisou
+                        fazer uma reforma completa no motor.
+                    </p>
+
+                </div>
+
+                <div class="legenda" id="j-cauda" hidden>
+
+                    <h3>Cauda</h3>
+
+                    <p>
+                        Cada casco termina em uma deriva, formando uma
+                        cauda dupla. Na escala de Gibraltar, o consulado
+                        brasileiro emitiu um laudo técnico apontando
+                        sabotagem no avião.
+                    </p>
+
+                </div>
+
+                <div class="legenda" id="j-cor" hidden>
+
+                    <h3>Cor e matrícula</h3>
+
+                    <p>
+                        O Jahú era pintado de vermelho e levava a
+                        matrícula italiana I-BAUQ. O nome foi dado
+                        por Ribeiro de Barros em homenagem à cidade
+                        onde nasceu.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- FICHA HISTÓRICA -->
+
+            <div class="col-lg-5">
+
+                <h3 class="ficha-titulo">Ficha da peça</h3>
+
+                <dl class="ficha">
+
+                    <div>
+                        <dt>Modelo</dt>
+                        <dd>Savoia-Marchetti S.55, hidroavião de casco duplo</dd>
+                    </div>
+
+                    <div>
+                        <dt>Matrícula</dt>
+                        <dd>I-BAUQ</dd>
+                    </div>
+
+                    <div>
+                        <dt>Construção</dt>
+                        <dd>Madeira, mais de quatro toneladas</dd>
+                    </div>
+
+                    <div>
+                        <dt>Comandante</dt>
+                        <dd>João Ribeiro de Barros</dd>
+                    </div>
+
+                    <div>
+                        <dt>Tripulação</dt>
+                        <dd>
+                            Newton Braga (navegador), Vasco Cinquini
+                            (mecânico) e João Negrão (copiloto, no lugar
+                            de Arthur Cunha a partir de Cabo Verde)
+                        </dd>
+                    </div>
+
+                    <div>
+                        <dt>Percurso</dt>
+                        <dd>
+                            Gênova (out. 1926), Espanha, Gibraltar,
+                            Cabo Verde, Fernando de Noronha e Santo Amaro,
+                            em São Paulo (1º ago. 1927)
+                        </dd>
+                    </div>
+
+                    <div>
+                        <dt>Hoje</dt>
+                        <dd>
+                            O original foi preservado e já esteve exposto
+                            no Museu de Aeronáutica, no Ibirapuera, e no
+                            Museu TAM, em São Carlos.
+                            <span class="pendente">
+                                Localização atual a confirmar.
+                            </span>
+                        </dd>
+                    </div>
+
+                </dl>
+
+
+                <div class="relato mt-4">
+
+                    <h3 class="ficha-titulo">A viagem</h3>
+
+                    <p>
+                        Para comprar o avião, Ribeiro de Barros vendeu
+                        a parte que tinha na herança do pai. A saída
+                        de Gênova foi em outubro de 1926 e a viagem
+                        teve falhas de alimentação de combustível
+                        perto de Valência, o laudo de sabotagem em
+                        Gibraltar e a malária do comandante em Cabo Verde.
+                    </p>
+
+                    <p>
+                        Em abril de 1927, o Jahú cruzou o Atlântico Sul
+                        até Fernando de Noronha. Em 1º de agosto,
+                        a tripulação pousou na represa de Guarapiranga,
+                        em Santo Amaro, e foi recebida em São Paulo.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================
+     SALA 2 - FREI GALVÃO
+===================================== -->
+
+<section class="secao secao-azul" id="sala-galvao">
+
+    <div class="container">
+
+        <h2>Estátua de Frei Galvão</h2>
+
+        <p class="intro">
+            Santo Antônio de Sant'Anna Galvão · o primeiro santo nascido no Brasil
+        </p>
+
+        <div class="row g-5 flex-lg-row-reverse">
+
+            <!-- VISOR 3D -->
+
+            <div class="col-lg-7">
+
+                <div class="visor">
+
+                    <model-viewer
+                        id="modelo-galvao"
+                        src="assets/modelos/frei-galvao.glb"
+                        alt="Modelo 3D da estátua de Frei Galvão"
+                        camera-controls
+                        touch-action="pan-y"
+                        auto-rotate
+                        auto-rotate-delay="5000"
+                        rotation-per-second="15deg"
+                        shadow-intensity="0.5"
+                        exposure="1"
+                        environment-image="neutral"
+                        interaction-prompt="auto"
+                        loading="lazy"
+                        reveal="auto"
+                        ar
+                        ar-modes="webxr scene-viewer quick-look">
+
+                        <button
+                            slot="ar-button"
+                            class="btn btn-azul"
+                            style="position:absolute;right:1rem;top:1rem;font-size:.95rem;padding:.45rem 1.1rem">
+
+                            Ver no seu espaço
+
+                        </button>
+
+                    </model-viewer>
+
+                    <div class="aviso" hidden>
+                        Não foi possível carregar o modelo 3D.
+                        Verifique o arquivo
+                        <code>assets/modelos/frei-galvao.glb</code>.
+                    </div>
+
+                </div>
+
+                <p class="dica">
+                    Arraste para girar · role ou use dois dedos para aproximar ·
+                    no celular, o botão no canto coloca a estátua no ambiente
+                    em realidade aumentada.
+                </p>
+
+
+                <!-- BOTÕES DE VISUALIZAÇÃO -->
+
+                <div class="vistas" role="group" aria-label="Capítulos da história de Frei Galvão">
+
+                    <button class="vista"
+                        type="button"
+                        aria-pressed="true"
+                        data-alvo="modelo-galvao"
+                        data-orbit="auto auto auto"
+                        data-legenda="g-quem">
+                        Quem foi
+                    </button>
+
+                    <button class="vista"
+                        type="button"
+                        aria-pressed="false"
+                        data-alvo="modelo-galvao"
+                        data-orbit="75deg 80deg auto"
+                        data-legenda="g-construtor">
+                        O construtor
+                    </button>
+
+                    <button class="vista"
+                        type="button"
+                        aria-pressed="false"
+                        data-alvo="modelo-galvao"
+                        data-orbit="180deg 80deg auto"
+                        data-legenda="g-pilulas">
+                        As pílulas
+                    </button>
+
+                    <button class="vista"
+                        type="button"
+                        aria-pressed="false"
+                        data-alvo="modelo-galvao"
+                        data-orbit="0deg 70deg auto"
+                        data-legenda="g-jau">
+                        Elo com Jaú
+                    </button>
+
+                </div>
+
+
+                <!-- LEGENDAS -->
+
+                <div class="legenda" id="g-quem">
+
+                    <h3>Quem foi</h3>
+
+                    <p>
+                        Frade franciscano nascido em Guaratinguetá,
+                        em 1739. Foi pregador, confessor e porteiro
+                        do convento de São Francisco, em São Paulo.
+                        É chamado de "o homem da paz e da caridade".
+                    </p>
+
+                </div>
+
+                <div class="legenda" id="g-construtor" hidden>
+
+                    <h3>O construtor</h3>
+
+                    <p>
+                        Em 1774, fundou o Recolhimento da Luz,
+                        hoje Mosteiro da Luz, em São Paulo.
+                        Projetou e ergueu a obra, que deu início
+                        ao bairro da Luz. Por isso é padroeiro
+                        dos engenheiros, arquitetos e construtores.
+                    </p>
+
+                </div>
+
+                <div class="legenda" id="g-pilulas" hidden>
+
+                    <h3>As pílulas</h3>
+
+                    <p>
+                        Frei Galvão escrevia versículos em pequenos
+                        papéis, que os fiéis dobravam e engoliam.
+                        As religiosas do Mosteiro da Luz ainda hoje
+                        preparam as "pílulas de Frei Galvão",
+                        procuradas por quem pede uma graça.
+                    </p>
+
+                </div>
+
+                <div class="legenda" id="g-jau" hidden>
+
+                    <h3>Elo com Jaú</h3>
+
+                    <p>
+                        Segundo a tradição, em Potunduva, às margens
+                        do Tietê, ele teria assistido à distância
+                        o comandante de uma monção, Manoel Portes
+                        Machado, quando este foi ferido de morte.
+                        O distrito guarda o Santuário Frei Galvão
+                        e uma escola com o nome do santo.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- FICHA HISTÓRICA -->
+
+            <div class="col-lg-5">
+
+                <h3 class="ficha-titulo">Quem é o santo</h3>
+
+                <dl class="dados">
+
+                    <div>
+                        <dt>Nome</dt>
+                        <dd>Santo Antônio de Sant'Anna Galvão</dd>
+                    </div>
+
+                    <div>
+                        <dt>Nascimento</dt>
+                        <dd>Guaratinguetá (SP), 1739</dd>
+                    </div>
+
+                    <div>
+                        <dt>Morte</dt>
+                        <dd>
+                            São Paulo, 23 de dezembro de 1822;
+                            está sepultado no Mosteiro da Luz
+                        </dd>
+                    </div>
+
+                    <div>
+                        <dt>Beatificação</dt>
+                        <dd>1998</dd>
+                    </div>
+
+                    <div>
+                        <dt>Canonização</dt>
+                        <dd>11 de maio de 2007, pelo papa Bento XVI</dd>
+                    </div>
+
+                    <div>
+                        <dt>Padroeiro</dt>
+                        <dd>
+                            Engenheiros, arquitetos e construtores ·
+                            festa em 25 de outubro
+                        </dd>
+                    </div>
+
+                </dl>
+
+
+                <h3 class="ficha-titulo">Ficha da estátua</h3>
+
+                <dl class="dados">
+
+                    <div>
+                        <dt>Local</dt>
+                        <dd class="pendente">A preencher</dd>
+                    </div>
+
+                    <div>
+                        <dt>Autoria</dt>
+                        <dd class="pendente">A preencher</dd>
+                    </div>
+
+                    <div>
+                        <dt>Material</dt>
+                        <dd class="pendente">A preencher</dd>
+                    </div>
+
+                    <div>
+                        <dt>Data</dt>
+                        <dd class="pendente">A preencher</dd>
+                    </div>
+
+                </dl>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================
+     VISITA PRESENCIAL
+===================================== -->
+
+<section class="secao" id="visite">
+
+    <div class="container">
+
+        <h2>Visite de verdade</h2>
+
+        <p class="intro">
+            As peças digitais são um convite. Os lugares abaixo
+            guardam a história de perto.
+        </p>
+
+        <div class="row gx-5">
+
+            <div class="col-lg-6">
+
+                <div class="trecho">
+
+                    <h3>Museu Municipal José Raphael Toscano</h3>
+
+                    <p>
+                        Em Jaú, guarda objetos pessoais de João Ribeiro
+                        de Barros, como a maleta de viagem, luvas e
+                        móveis da infância do aviador.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="col-lg-6">
+
+                <div class="trecho">
+
+                    <h3>Mosteiro da Luz</h3>
+
+                    <p>
+                        Em São Paulo, é a obra de Frei Galvão.
+                        Ali ele está sepultado e as irmãs concepcionistas
+                        continuam a preparar as pílulas.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================
+     CONTINUE EXPLORANDO
+===================================== -->
+
+<section class="secao secao-clara" id="explorar">
+
+    <div class="container">
+
+        <h2>Continue explorando</h2>
+
+        <p class="intro">
+            Depois do museu, vale testar o que ficou na memória.
+        </p>
+
+        <div>
+
+            <div class="rota">
+
+                <div>
+
+                    <h3>Jogos</h3>
+
+                    <p>
+                        Quizzes e desafios sobre o hidroavião,
+                        o santo e o resto da história da cidade.
+                    </p>
+
+                </div>
+
+                <a class="btn btn-linha" href="jogos.html">
+                    Jogar
+                </a>
+
+            </div>
+
+            <div class="rota">
+
+                <div>
+
+                    <h3>A história de Jaú</h3>
+
+                    <p>
+                        A linha do tempo completa, de 1853 até hoje.
+                    </p>
+
+                </div>
+
+                <a class="btn btn-linha" href="index.html#linha-do-tempo">
+                    Ler
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+</main>
+
+
+<!-- =====================================
+     RODAPÉ
+===================================== -->
+
+<footer>
+
+    <div class="container">
+
+        <p class="marca">
+            Histór<span>.IA</span>
+        </p>
+
+        <p>
+            Fontes: Assembleia Legislativa do Estado de São Paulo,
+            revista Apartes (Câmara Municipal de São Paulo),
+            Vatican News, Santa Sé e Prefeitura Municipal de Jahu.
+        </p>
+
+        <p>
+            Modelos 3D: créditos de autoria e licença a incluir aqui.
+        </p>
+
+    </div>
+
+</footer>
+
+
+<!-- CALIBRADOR -->
+
+<div class="calibrador" id="calibrador" hidden></div>
+
+
+<!-- =====================================
+     SCRIPTS
+===================================== -->
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+
+/* =====================================
+   CONTROLES DE VISUALIZAÇÃO
+===================================== */
+
+document.querySelectorAll('.vista').forEach(function (btn) {
+
+    btn.addEventListener('click', function () {
+
+        var grupo = btn.parentElement;
+
+        var viewer = document.getElementById(
+            btn.dataset.alvo
+        );
+
+        if (!viewer) return;
+
+        grupo.querySelectorAll('.vista').forEach(function (b) {
+
+            b.setAttribute(
+                'aria-pressed',
+                b === btn ? 'true' : 'false'
+            );
+
+            var legenda = document.getElementById(
+                b.dataset.legenda
+            );
+
+            if (legenda) {
+                legenda.hidden = b !== btn;
+            }
+
+        });
+
+        viewer.cameraOrbit = btn.dataset.orbit;
+
+        // Pausa a rotação automática quando o visitante escolhe uma vista.
+        viewer.autoRotate = false;
+
+    });
+
+});
+
+
+/* =====================================
+   VERIFICAÇÃO DOS MODELOS 3D
+===================================== */
+
+document.querySelectorAll('model-viewer').forEach(function (viewer) {
+
+    var aviso = viewer.parentElement.querySelector('.aviso');
+
+    viewer.addEventListener('error', function (event) {
+
+        console.error(
+            'Erro ao carregar modelo 3D:',
+            viewer.src,
+            event
+        );
+
+        if (aviso) {
+            aviso.hidden = false;
+        }
+
+    });
+
+    viewer.addEventListener('load', function () {
+
+        if (aviso) {
+            aviso.hidden = true;
+        }
+
+        console.log(
+            'Modelo 3D carregado:',
+            viewer.id
+        );
+
+    });
+
+});
+
+
+/* =====================================
+   CALIBRADOR DE CÂMERA
+   Acesse museus.html#calibrar
+===================================== */
+
+if (location.hash === '#calibrar') {
+
+    var caixa = document.getElementById('calibrador');
+
+    if (caixa) {
+
+        caixa.hidden = false;
+
+        caixa.textContent =
+            'Gire uma peça para ver o ângulo';
+
+        document.querySelectorAll('model-viewer').forEach(function (viewer) {
+
+            viewer.addEventListener('camera-change', function () {
+
+                var orbit = viewer.getCameraOrbit();
+
+                caixa.textContent =
+                    viewer.id + ': ' +
+                    Math.round(orbit.theta * 180 / Math.PI) + 'deg ' +
+                    Math.round(orbit.phi * 180 / Math.PI) + 'deg';
+
+            });
+
+        });
+
+    }
+
+}
+
+</script>
+
+</body>
+</html>
