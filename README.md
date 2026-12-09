@@ -63,3 +63,8 @@ Configure o binding **Workers AI** com o nome AI e as variáveis descritas no ca
 - Diferencie fatos documentados, contexto histórico, tradição religiosa e interpretação.
 - Não apresente respostas geradas por IA como citações ou depoimentos autênticos.
 - Confira datas, nomes e referências antes de atualizar o conteúdo público.
+
+---
+
+<p align="center"><img src="assets/bebop-space-cowboy.svg" width="520" alt="Arte pixel art inspirada em Cowboy Bebop"></p>
+<p align="center"><sub>Um pequeno aceno a <em>Cowboy Bebop</em> — see you, space cowboy.</sub></p>
