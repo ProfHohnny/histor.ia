@@ -1,8 +1,6 @@
 
 /* Vozes de Jahu - Sistema de voz
-   ElevenLabs via Cloudflare Worker.
-   Mantém a API V.voz e o suporte aos avatares 3D.
-   Inclui fallback para SpeechSynthesis do navegador.
+   Voz do próprio navegador (SpeechSynthesis), sem servidor.
 */
 (function () {
   'use strict';
@@ -11,8 +9,6 @@
   var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
   var TTS = window.speechSynthesis;
 
-  var ENDPOINT_TTS =
-    'https://vozes-de-jahu.hohnnygabriel.workers.dev/';
 
   var MS_POR_CHAR = 68;
 
@@ -389,115 +385,8 @@
       });
     }
 
-    if (!persona) {
-      falarNativo(texto, opc, rate, function (ok) {
-        if (opc.onFim) opc.onFim(ok);
-      });
-
-      return true;
-    }
-
-    fetch(ENDPOINT_TTS, {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json'
-      },
-      body: JSON.stringify({
-        tts: true,
-        persona: persona,
-        texto: texto
-      })
-    })
-    .then(function (r) {
-      if (!r.ok) {
-        return r.json()
-          .catch(function () { return {}; })
-          .then(function (j) {
-            throw new Error(
-              j.detalhe ||
-              j.erro ||
-              ('HTTP ' + r.status)
-            );
-          });
-      }
-
-      return r.blob();
-    })
-    .then(function (blob) {
-      if (
-        !fala.ativa ||
-        minhaSequencia !== sequencia
-      ) {
-        return;
-      }
-
-      urlAudio = URL.createObjectURL(blob);
-
-      audioAtual = new Audio();
-      audioAtual.preload = 'auto';
-      audioAtual.src = urlAudio;
-
-      iniciarAnalise(audioAtual);
-
-      audioAtual.onplay = function () {
-        fala.base = performance.now();
-
-        if (opc.onInicio) opc.onInicio();
-      };
-
-      audioAtual.ontimeupdate = function () {
-        if (
-          audioAtual &&
-          isFinite(audioAtual.duration) &&
-          audioAtual.duration > 0
-        ) {
-          fala.base =
-            performance.now() -
-            (
-              audioAtual.currentTime /
-              audioAtual.duration
-            ) *
-            (
-              texto.length *
-              MS_POR_CHAR /
-              rate
-            );
-        }
-      };
-
-      audioAtual.onended = function () {
-        if (!fala.ativa) return;
-
-        fala.ativa = false;
-        fala.energia = 0;
-
-        limparAudio();
-
-        if (opc.onFim) opc.onFim(true);
-      };
-
-      audioAtual.onerror = fallback;
-
-      var resultado = audioAtual.play();
-
-      if (resultado && resultado.catch) {
-        resultado.catch(fallback);
-      }
-    })
-    .catch(function (erro) {
-      if (
-        !fala.ativa ||
-        minhaSequencia !== sequencia
-      ) {
-        return;
-      }
-
-      console.warn(
-        'Vozes de Jahu: falha no ElevenLabs. Usando voz local.',
-        erro
-      );
-
-      fallback();
+    falarNativo(texto, opc, rate, function (ok) {
+      if (opc.onFim) opc.onFim(ok);
     });
 
     return true;

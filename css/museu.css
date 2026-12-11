@@ -1,4 +1,4 @@
-/* Museus — foto grande, ficha curta, jornal de bordo */
+/* Museus — foto grande, visor 3D, ficha curta, jornal de bordo */
 .peca-foto{border:1px solid var(--linha);background:var(--cartao);
   box-shadow:8px 8px 0 rgba(22,50,79,.18);overflow:hidden}
 .peca-foto img{width:100%;height:clamp(320px,52vw,560px);object-fit:cover;display:block;
@@ -23,3 +23,11 @@
   font-family:"IBM Plex Mono",monospace;font-weight:600;font-size:.82rem;letter-spacing:.08em;
   text-transform:uppercase;padding:.3rem .8rem;transform:rotate(-1deg);
   box-shadow:3px 3px 0 var(--noite);margin-bottom:1rem}
+
+.visor-3d{border:1px solid var(--linha);background:var(--cartao);
+  box-shadow:8px 8px 0 rgba(22,50,79,.18);overflow:hidden}
+.visor-rotulo{margin:0;padding:.7rem 1.2rem;border-bottom:3px double var(--noite);
+  font-family:"IBM Plex Mono",monospace;font-size:.84rem;letter-spacing:.08em;
+  text-transform:uppercase;color:var(--mute)}
+.visor-3d model-viewer{display:block;width:100%;height:clamp(340px,48vw,520px);
+  background:transparent;--poster-color:transparent;--progress-bar-color:var(--vermelho)}

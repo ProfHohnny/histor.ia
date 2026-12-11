@@ -17,7 +17,7 @@ As recriações com inteligência artificial são experiências interpretativas,
 - Bootstrap 5 e Google Fonts.
 - Canvas 2D para experiências de jogo em pixel art.
 - Fotos estáticas otimizadas em `assets/fotos/` (com crédito nas legendas).
-- APIs de voz do navegador e integração opcional com Cloudflare Workers AI.
+- APIs de voz do navegador.
 
 O site é predominantemente estático e não exige etapa de build.
 
@@ -31,11 +31,9 @@ python -m http.server 8080
 
 Abra http://localhost:8080. Use um servidor local em vez de abrir os arquivos diretamente, pois recursos do navegador podem exigir HTTP/HTTPS.
 
-## Vozes de Jahu — Worker opcional
+## Vozes de Jahu — modo local
 
-A página funciona grátis no GitHub Pages em modo local: as respostas vêm do corpus de biografias e rodam no navegador do visitante, sem servidor nem conta. Opcionalmente, pode ser conectada a um Cloudflare Worker (plano gratuito, exige conta do administrador) para respostas com IA online. O código do Worker está em worker/cloudflare-worker.js.
-
-Configure o binding **Workers AI** com o nome AI e as variáveis descritas no cabeçalho do arquivo. Restrinja ORIGENS_PERMITIDAS aos domínios autorizados. Não coloque tokens ou segredos no JavaScript entregue ao navegador.
+A página funciona grátis no GitHub Pages em modo local: as respostas vêm do corpus de biografias e rodam no navegador do visitante, sem servidor nem conta.
 
 ## Estrutura principal
 
@@ -47,15 +45,13 @@ Configure o binding **Workers AI** com o nome AI e as variáveis descritas no ca
 ├── vozes.html
 ├── assets/
 │   ├── fotos/         # fotos das peças e personalidades
-│   ├── modelos/       # modelos 3D antigos, sem uso nas páginas
+│   ├── modelos/       # modelos 3D das peças do museu
 │   ├── pixel/         # arte e recursos dos jogos
 │   └── vn/            # cenários e personagens da visual novel
 ├── css/
-├── js/
-│   ├── Vozes/
-│   └── vn/
-└── worker/
-    └── cloudflare-worker.js
+└── js/
+    ├── vozes/
+    └── vn/
 ~~~
 
 ## Diretrizes editoriais

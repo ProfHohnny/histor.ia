@@ -39,7 +39,7 @@ a:focus-visible,.btn:focus-visible,.nav-link:focus-visible,summary:focus-visible
 .navbar{background:rgba(243,234,211,.94);backdrop-filter:blur(10px);
   border-bottom:3px double var(--noite);padding:.55rem 0}
 .navbar .marca{font-family:"Fraunces",Georgia,serif;font-weight:900;font-size:1.55rem;color:var(--noite);letter-spacing:-.02em}
-.navbar .marca span{color:var(--vermelho)}
+.navbar .marca span{color:inherit}
 .navbar .nav-link{font-family:"IBM Plex Mono",monospace;font-size:.86rem;letter-spacing:.08em;
   text-transform:uppercase;font-weight:600;color:var(--noite);padding:.45rem .9rem;margin-left:.15rem;
   border:1px solid transparent}
@@ -64,7 +64,7 @@ a:focus-visible,.btn:focus-visible,.nav-link:focus-visible,summary:focus-visible
   font-family:"IBM Plex Mono",monospace;font-size:.8rem;letter-spacing:.16em;text-transform:uppercase;
   color:var(--mute);border-block:1px solid var(--linha);padding:.55rem 0;margin-bottom:2.2rem}
 .placa-estacao .nome{font-size:clamp(5.5rem,20vw,13rem);line-height:.86;margin:0;letter-spacing:-.03em}
-.placa-estacao .nome em{font-style:italic;color:var(--vermelho)}
+.placa-estacao .nome em{font-style:normal;color:inherit}
 .placa-estacao .lema{display:inline-block;margin:1.3rem 0 0;padding:.35rem 1rem;
   background:var(--amarelo);color:var(--noite);font-family:"IBM Plex Mono",monospace;
   font-weight:600;font-size:.95rem;letter-spacing:.06em;transform:rotate(-1deg);
@@ -154,4 +154,4 @@ details.mais p{margin-top:.6rem}
 /* rodapé */
 footer{border-top:3px double var(--noite);padding:2.4rem 0;color:var(--mute);font-size:.98rem}
 footer .marca{font-family:"Fraunces",Georgia,serif;font-weight:900;font-size:1.6rem;color:var(--noite);margin-bottom:.5rem}
-footer .marca span{color:var(--vermelho)}
+footer .marca span{color:inherit}

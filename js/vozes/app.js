@@ -6,7 +6,7 @@
   var $ = function (id) { return document.getElementById(id); };
   var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
   var CFGK = 'vozes-cfg';
-  var cfg = { falar: true, rate: 1, voiceURI: '', endpoint: '', persona: 'joao' };
+  var cfg = { falar: true, rate: 1, voiceURI: '', persona: 'joao' };
   try { var c0 = JSON.parse(localStorage.getItem(CFGK) || 'null'); if (c0) for (var k in c0) cfg[k] = c0[k]; } catch (e) {}
   function salvarCfg() { try { localStorage.setItem(CFGK, JSON.stringify(cfg)); } catch (e) {} }
 
@@ -73,14 +73,14 @@
     elEntrada.value = ''; autoAltura();
     digitando(true); status('');
     var pid = persona.id;
-    V.cerebro.responder(persona, texto, { endpoint: cfg.endpoint, historico: historico[pid].map(function (m) { return { role: m.r === 'user' ? 'user' : 'assistant', content: m.t }; }), estado: estado[pid] })
+    V.cerebro.responder(persona, texto, { historico: historico[pid].map(function (m) { return { role: m.r === 'user' ? 'user' : 'assistant', content: m.t }; }), estado: estado[pid] })
       .then(function (r) {
         digitando(false);
         if (r.ids && r.ids.length) estado[pid].ultimo = r.ids[0];
         if (persona.id !== pid) return;        // trocou de personagem enquanto esperava
         historico[pid].push({ r: 'ia', t: r.texto, fontes: r.fontes });
         addMsg('ia', r.texto, { fontes: r.fontes, aviso: r.aviso });
-        elModo.textContent = r.modo === 'ia' ? 'IA online' : 'Modo local'; elModo.classList.toggle('online', r.modo === 'ia');
+        elModo.textContent = 'Modo local';
         if (cfg.falar) falar(r.texto);
       })
       .catch(function () { digitando(false); addMsg('ia', 'Tive um problema para responder agora. Tente de novo em instantes.'); })
@@ -129,22 +129,6 @@
   });
   if (!V.voz.suportaMicrofone()) { elMic.classList.add('indisponivel'); elMic.title = 'Seu navegador não reconhece voz. Use o Chrome ou o Edge.'; }
 
-  /* ---------- IA online (opcional) ---------- */
-  var elEnd = $('endpoint'), elTeste = $('testarIA');
-  if (elEnd) {
-    elEnd.value = cfg.endpoint || '';
-    elTeste.addEventListener('click', function () {
-      var url = elEnd.value.trim(), msg = $('iaMsg');
-      if (!url) { cfg.endpoint = ''; salvarCfg(); msg.textContent = 'IA online desligada. O agente usa só as biografias, no modo local.'; elModo.textContent = 'Modo local'; elModo.classList.remove('online'); return; }
-      if (!/^https:\/\//i.test(url)) { msg.textContent = 'O endereço precisa começar com https://.'; return; }
-      msg.textContent = 'Testando…';
-      fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ping: true }) })
-        .then(function (r) { return r.json(); })
-        .then(function (j) { if (!j || !j.ok) throw new Error('resposta inesperada'); cfg.endpoint = url; salvarCfg(); msg.textContent = 'Conectado. As próximas respostas usam a IA online, com as biografias como base.'; })
-        .catch(function () { msg.textContent = 'Não consegui conectar a esse endereço. Confira o Worker e a permissão de origem (CORS).'; });
-    });
-    if (cfg.endpoint) { elModo.textContent = 'IA online (aguardando)'; }
-  }
 
   mostrarPersona(persona, true);
 

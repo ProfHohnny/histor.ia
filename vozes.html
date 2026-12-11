@@ -6,8 +6,8 @@
   <title>Vozes de Jahu · Histór.IA</title>
   <meta name="description" content="Converse por texto ou voz com João Ribeiro de Barros e Frei Galvão, recriados com IA a partir de biografias e documentos. Grátis, direto no navegador.">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-  <link href="css/styleindex.css?v=jornal1" rel="stylesheet">
-  <link href="css/vozes.css?v=jornal1" rel="stylesheet">
+  <link href="css/styleindex.css?v=jornal2" rel="stylesheet">
+  <link href="css/vozes.css?v=jornal2" rel="stylesheet">
 </head>
 <body>
 <nav class="navbar navbar-expand-lg sticky-top" aria-label="Navegação principal">
@@ -29,7 +29,7 @@
   <div class="container">
     <div class="edicao"><span>Entrevista impossível</span><span>Grátis, no seu navegador</span><span>Com fontes à vista</span></div>
     <div class="placa-estacao">
-      <h1 class="nome">Vo<em>zes</em></h1>
+      <h1 class="nome">Vozes</h1>
       <p class="lema">Pergunte a quem viveu a história</p>
     </div>
     <div class="row texto">
@@ -106,7 +106,7 @@
       <ul class="lista-limpa mt-3">
         <li><strong>Não são palavras reais.</strong> É recriação a partir de fontes, e pode errar.</li>
         <li><strong>Documento ≠ tradição.</strong> O milagre de Potunduva aparece como tradição religiosa.</li>
-        <li><strong>Privacidade.</strong> No modo local, nada sai do navegador. Com IA online opcional, pergunta e trechos vão ao servidor da IA. O microfone é processado pelo navegador.</li>
+        <li><strong>Privacidade.</strong> Nada sai do navegador: as respostas são montadas no seu aparelho e o microfone é processado pelo navegador.</li>
       </ul>
     </details>
     <details class="mais"><summary>Fontes das biografias</summary>
@@ -121,22 +121,6 @@
   </div>
 </section>
 
-<section class="secao secao-clara" id="configurar">
-  <div class="container">
-    <p class="kicker">§ II · Opcional</p>
-    <h2>IA online gratuita</h2>
-    <p class="intro">Só para quem administra o site. O modo local já funciona sem isso.</p>
-    <details class="config">
-      <summary>Conectar um Worker da Cloudflare</summary>
-      <p class="mt-3">Publique o Worker da pasta <code>worker/</code> numa conta gratuita da Cloudflare, cole o endereço abaixo e teste. Se a IA falhar ou o limite diário acabar, volta sozinho ao modo local.</p>
-      <label class="campo">Endereço do Worker
-        <input type="url" id="endpoint" placeholder="https://vozes-de-jahu.seu-usuario.workers.dev" autocomplete="off">
-      </label>
-      <button type="button" class="btn btn-linha btn-sm" id="testarIA">Testar e salvar</button>
-      <p class="msg-config" id="iaMsg" aria-live="polite"></p>
-    </details>
-  </div>
-</section>
 </main>
 <footer>
   <div class="container">
@@ -145,9 +129,9 @@
   </div>
 </footer>
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-<script src="js/vozes/corpus.js?v=jornal1"></script>
-<script src="js/vozes/cerebro.js?v=jornal1"></script>
-<script src="js/vozes/voz.js?v=jornal1"></script>
-<script src="js/vozes/app.js?v=jornal1"></script>
+<script src="js/vozes/corpus.js?v=jornal2"></script>
+<script src="js/vozes/cerebro.js?v=jornal2"></script>
+<script src="js/vozes/voz.js?v=jornal2"></script>
+<script src="js/vozes/app.js?v=jornal2"></script>
 </body>
 </html>

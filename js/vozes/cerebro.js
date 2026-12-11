@@ -1,6 +1,6 @@
 /* Vozes de Jahu · agente
    Modo local: busca nas biografias (corpus.js) e responde em primeira pessoa.
-   Modo online: envia a pergunta e os trechos relevantes ao Worker da Cloudflare.
+   Tudo roda no navegador do visitante, sem servidor.
    Se o servidor falhar, mantém a resposta local e informa o motivo. */
 (function () {
   'use strict';
@@ -234,103 +234,9 @@
   }
 
   /* Busca na memória pessoal e na biblioteca histórica compartilhada. */
-  function trechosParaIA(persona, pergunta) {
-    var pessoal = pontuar(persona.id, pergunta);
-    var comum = pontuar('comum', pergunta);
-    var todos = pessoal.concat(comum)
-      .filter(function (p) { return p.s > 0; })
-      .sort(function (a, b) { return b.s - a.s; });
-
-    var vistos = {};
-    var selecionados = [];
-    todos.forEach(function (p) {
-      if (selecionados.length >= 7 || vistos[p.e.id]) return;
-      vistos[p.e.id] = true;
-      selecionados.push(p.e);
-    });
-
-    return selecionados.map(function (e) {
-      return {
-        id: e.id,
-        tema: e.tema,
-        tipo: e.tipo,
-        fonte: e.fonte,
-        texto: e.f
-      };
-    });
-  }
-
-  function remoto(cfg, persona, pergunta, historico) {
-    var trechos = trechosParaIA(persona, pergunta);
-
-    var ctl = new AbortController();
-    var temporizador = setTimeout(function () { ctl.abort(); }, 30000);
-
-    return fetch(cfg.endpoint, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      signal: ctl.signal,
-      body: JSON.stringify({
-        persona: persona.id,
-        pergunta: String(pergunta).slice(0, 400),
-        historico: (historico || []).slice(-6),
-        trechos: trechos
-      })
-    })
-    .then(function (r) {
-      return r.text().then(function (corpo) {
-        var j;
-        try { j = corpo ? JSON.parse(corpo) : {}; }
-        catch (e) { throw new Error('O Worker devolveu uma resposta que não é JSON (HTTP ' + r.status + ').'); }
-
-        if (!r.ok) {
-          var detalhe = j.detalhe || j.erro || ('HTTP ' + r.status);
-          throw new Error(String(detalhe).slice(0, 220));
-        }
-
-        if (!j || typeof j.resposta !== 'string' || !j.resposta.trim()) {
-          throw new Error('O Worker respondeu, mas não enviou o campo "resposta".');
-        }
-
-        return {
-          texto: j.resposta.trim(),
-          fontes: trechos.map(function (x) {
-            return { tema: x.tema, fonte: x.fonte, tipo: x.tipo };
-          }),
-          modo: 'ia'
-        };
-      });
-    })
-    .catch(function (e) {
-      if (e && e.name === 'AbortError') {
-        throw new Error('tempo limite excedido ao consultar a IA');
-      }
-      throw e;
-    })
-    .finally(function () {
-      clearTimeout(temporizador);
-    });
-  }
-
   function responder(persona, pergunta, opc) {
     opc = opc || {};
-    var local = responderLocal(persona, pergunta, opc.estado);
-
-    /* Com endpoint configurado, perguntas abertas também chegam ao modelo.
-       O corpus é contexto prioritário; quando não houver trecho, o modelo deve
-       responder apenas com conhecimento histórico geral seguro e declarar limites. */
-    if (!opc.endpoint || local.tipo === 'regra') {
-      return Promise.resolve(local);
-    }
-
-    return remoto({ endpoint: opc.endpoint }, persona, pergunta, opc.historico)
-      .catch(function (erro) {
-        local.modo = 'local';
-        local.aviso = 'A IA online não respondeu (' +
-          String(erro && erro.message || erro).slice(0, 180) +
-          '). Esta resposta veio do modo local.';
-        return local;
-      });
+    return Promise.resolve(responderLocal(persona, pergunta, opc.estado));
   }
 
   V.cerebro = {
