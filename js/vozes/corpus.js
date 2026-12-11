@@ -21,7 +21,7 @@
     },
     frei: {
       id: 'frei', nome: 'Frei Galvão', curto: 'Frei Galvão', papel: 'Frei Antônio de Sant’Anna Galvão · Guaratinguetá, 1739 – São Paulo, 1822',
-      cor: '#b07d2b', foto: 'assets/vn/char/p-frei-neutro.png', fotoAlt: 'Ilustração de Frei Galvão', fotoCredito: 'Arte do projeto Histór.IA',
+      cor: '#b07d2b', foto: 'assets/fotos/retrato-frei-galvao.svg', fotoAlt: 'Retrato de Frei Galvão', fotoCredito: 'Retrato gerado com IA a partir de referências históricas',
       nascimento: 1739, morte: 1822, epoca: 'Brasil colonial e período da Independência',
       perspectiva: 'Frade franciscano nascido em Guaratinguetá e atuante sobretudo em São Paulo. Morreu em 1822; Jaú foi fundada em 1853, depois de sua morte. A ligação local mais tardia com Potunduva deve ser tratada como memória e tradição posterior, nunca como experiência pessoal dele.',
       voz: { rate: 0.92, pitch: 0.9 },

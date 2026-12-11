@@ -1,10 +1,9 @@
-/* Museus — foto grande, visor 3D, ficha curta, jornal de bordo */
-.peca-foto{border:1px solid var(--linha);background:var(--cartao);
-  box-shadow:8px 8px 0 rgba(22,50,79,.18);overflow:hidden}
-.peca-foto img{width:100%;height:clamp(320px,52vw,560px);object-fit:cover;display:block;
-  filter:sepia(.18) contrast(1.03)}
-.peca-foto figcaption{padding:.9rem 1.2rem;border-top:3px double var(--noite);
-  font-family:"IBM Plex Mono",monospace;font-size:.84rem;color:var(--mute)}
+/* Museus — modelo 3D em destaque, retrato ao lado da ficha, jornal de bordo */
+.retrato-lateral{border:1px solid var(--linha);background:var(--cartao);
+  box-shadow:6px 6px 0 rgba(22,50,79,.18);overflow:hidden;margin:0 0 1.6rem;max-width:340px}
+.retrato-lateral img{width:100%;height:300px;object-fit:cover;object-position:top center;display:block}
+.retrato-lateral figcaption{padding:.7rem 1rem;border-top:3px double var(--noite);
+  font-family:"IBM Plex Mono",monospace;font-size:.82rem;color:var(--noite)}
 .ficha-peca{border-top:3px solid var(--noite);margin:0}
 .ficha-peca div{display:grid;grid-template-columns:9rem 1fr;gap:1rem;padding:.8rem 0;
   border-bottom:1px dashed var(--linha)}
@@ -15,9 +14,7 @@
   border:1px solid var(--linha);box-shadow:6px 6px 0 rgba(22,50,79,.16);overflow:hidden;height:100%;
   transition:transform .3s cubic-bezier(.22,.8,.32,1),box-shadow .3s ease}
 .acervo-card:hover{transform:translateY(-5px) rotate(-.3deg);box-shadow:10px 12px 0 rgba(22,50,79,.18);color:inherit}
-.acervo-card img{width:100%;height:260px;object-fit:cover;object-position:top center;
-  filter:sepia(.25) contrast(1.03);border-bottom:3px double var(--noite)}
-.acervo-card .corpo{padding:1.4rem 1.5rem}
+.acervo-card .corpo{padding:1.6rem 1.5rem}
 .acervo-card p{color:var(--mute);margin:0}
 .selo-peca{display:inline-block;background:var(--amarelo);color:var(--noite);
   font-family:"IBM Plex Mono",monospace;font-weight:600;font-size:.82rem;letter-spacing:.08em;
@@ -28,6 +25,13 @@
   box-shadow:8px 8px 0 rgba(22,50,79,.18);overflow:hidden}
 .visor-rotulo{margin:0;padding:.7rem 1.2rem;border-bottom:3px double var(--noite);
   font-family:"IBM Plex Mono",monospace;font-size:.84rem;letter-spacing:.08em;
-  text-transform:uppercase;color:var(--mute)}
-.visor-3d model-viewer{display:block;width:100%;height:clamp(340px,48vw,520px);
+  text-transform:uppercase;color:var(--noite)}
+.visor-3d model-viewer{display:block;width:100%;height:clamp(380px,52vw,600px);
   background:transparent;--poster-color:transparent;--progress-bar-color:var(--vermelho)}
+
+/* seção escura: texto claro, contraste AA sobre o azul-marinho */
+.secao-azul .ficha-peca{border-top-color:var(--papel)}
+.secao-azul .ficha-peca div{border-bottom-color:rgba(243,234,211,.45)}
+.secao-azul .ficha-peca dt{color:var(--amarelo)}
+.secao-azul .ficha-peca dd{color:#f3ead3}
+.secao-azul .retrato-lateral{box-shadow:6px 6px 0 rgba(0,0,0,.35)}

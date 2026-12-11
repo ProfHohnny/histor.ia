@@ -4,10 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Museus · Histór.IA</title>
-  <meta name="description" content="Duas peças da história de Jaú em foto, modelo 3D e ficha curta: o hidroavião Jahú, de 1927, e Frei Galvão, o primeiro santo brasileiro.">
+  <meta name="description" content="Duas peças da história de Jaú em modelo 3D, retrato e ficha curta: o hidroavião Jahú, de 1927, e Frei Galvão, o primeiro santo brasileiro.">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-  <link href="css/styleindex.css?v=jornal2" rel="stylesheet">
-  <link href="css/museu.css?v=jornal2" rel="stylesheet">
+  <link href="css/styleindex.css?v=jornal3" rel="stylesheet">
+  <link href="css/museu.css?v=jornal3" rel="stylesheet">
   <script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer@3.5.0/dist/model-viewer.min.js"></script>
 </head>
 <body>
@@ -28,7 +28,7 @@
 <main>
 <header class="abertura">
   <div class="container">
-    <div class="edicao"><span>Acervo virtual de Jaú</span><span>2 peças</span><span>Foto, 3D e ficha, sem textão</span></div>
+    <div class="edicao"><span>Acervo virtual de Jaú</span><span>2 peças</span><span>3D em destaque e retrato, sem textão</span></div>
     <div class="placa-estacao">
       <h1 class="nome">Museu</h1>
       <p class="lema">Um avião vermelho e um santo</p>
@@ -36,7 +36,7 @@
     <div class="row texto">
       <div class="col-lg-7">
         <p class="titulo sinal">Duas peças que contam Jaú inteira.</p>
-        <p class="lead">O hidroavião que cruzou o Atlântico e o frade ligado a Potunduva. Foto grande, modelo 3D pra girar e ficha curta.</p>
+        <p class="lead">O hidroavião que cruzou o Atlântico e o frade ligado a Potunduva. Modelo 3D grande pra girar, retrato de quem fez história e ficha curta.</p>
       </div>
       <div class="col-lg-5 d-flex align-items-start align-items-lg-end justify-content-lg-end">
         <div class="d-flex flex-wrap gap-3">
@@ -54,13 +54,11 @@
     <h2>Escolha a peça</h2>
     <div class="row g-4">
       <div class="col-lg-6"><a class="acervo-card" href="#sala-jahu">
-        <img src="https://commons.wikimedia.org/wiki/Special:FilePath/O_Jah%C3%BA%2C_cruzou_o_Atl%C3%A2ntico_em_28-Abril-1927._Apesar_de_n%C3%A3o_ser_o_primeiro_no_mundo_a_fazer_a_travessia%2C_Jo%C3%A3o_Ribeiro_de_Barros_foi_o_primeiro_piloto_das_Am%C3%A9ricas_a_completar_o_feito._Muitos_ainda_-_panoramio.jpg?width=1200" alt="O hidroavião Jahú, vermelho, em exposição em museu">
         <div class="corpo"><span class="selo-peca">Peça 01 · 1927</span>
           <h3>Hidroavião Jahú</h3>
           <p>Savoia-Marchetti S.55. Cruzou o Atlântico Sul com João Ribeiro de Barros.</p></div>
       </a></div>
       <div class="col-lg-6"><a class="acervo-card" href="#sala-galvao">
-        <img src="assets/vn/char/p-frei-neutro.png" alt="Ilustração de Frei Galvão">
         <div class="corpo"><span class="selo-peca">Peça 02 · 1739–1822</span>
           <h3>Frei Galvão</h3>
           <p>O primeiro santo brasileiro e o elo dele com Potunduva.</p></div>
@@ -76,16 +74,16 @@
     <p class="intro">Vermelho, casco duplo, nome da cidade natal do piloto.</p>
     <div class="row g-5 align-items-start">
       <div class="col-lg-7">
-        <figure class="peca-foto mb-0">
-          <img src="https://commons.wikimedia.org/wiki/Special:FilePath/O_Jah%C3%BA%2C_cruzou_o_Atl%C3%A2ntico_em_28-Abril-1927._Apesar_de_n%C3%A3o_ser_o_primeiro_no_mundo_a_fazer_a_travessia%2C_Jo%C3%A3o_Ribeiro_de_Barros_foi_o_primeiro_piloto_das_Am%C3%A9ricas_a_completar_o_feito._Muitos_ainda_-_panoramio.jpg?width=1200" alt="O hidroavião Jahú em exposição no museu">
-          <figcaption>O Jahú em exposição. Foto: Marco Aurélio Esparz, via Wikimedia Commons (CC BY-SA).</figcaption>
-        </figure>
-        <div class="visor-3d mt-4">
+        <div class="visor-3d visor-grande">
           <p class="visor-rotulo">Modelo 3D · arraste pra girar</p>
           <model-viewer src="assets/modelos/hidroaviao-jahu.glb" alt="Modelo 3D do hidroavião Jahú, um Savoia-Marchetti S.55 de casco duplo" camera-controls touch-action="pan-y" auto-rotate loading="lazy" shadow-intensity="0.6"></model-viewer>
         </div>
       </div>
       <div class="col-lg-5">
+        <figure class="retrato-lateral">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/8/8a/JoaoRibeirodeBarros.jpg" alt="Retrato de João Ribeiro de Barros">
+          <figcaption>João Ribeiro de Barros, o piloto. Foto: Wikimedia Commons.</figcaption>
+        </figure>
         <div class="numeros" style="grid-template-columns:1fr 1fr">
           <div class="numero"><b>1927</b><span>travessia do Atlântico</span></div>
           <div class="numero"><b>4</b><span>tripulantes a bordo</span></div>
@@ -109,18 +107,18 @@
     <h2>Frei Galvão</h2>
     <p class="intro">O santo que a tradição coloca em dois lugares ao mesmo tempo.</p>
     <div class="row g-5 align-items-start">
-      <div class="col-lg-5">
-        <figure class="peca-foto mb-0">
-          <img src="assets/vn/char/p-frei-neutro.png" alt="Ilustração de Frei Galvão" style="height:clamp(340px,44vw,520px);object-position:top center">
-          <figcaption>Arte do projeto Histór.IA.</figcaption>
-        </figure>
-        <div class="visor-3d mt-4">
+      <div class="col-lg-7">
+        <div class="visor-3d visor-grande">
           <p class="visor-rotulo">Modelo 3D · arraste pra girar</p>
           <model-viewer src="assets/modelos/frei-galvao.glb" alt="Modelo 3D de Frei Galvão" camera-controls touch-action="pan-y" auto-rotate loading="lazy" shadow-intensity="0.6"></model-viewer>
         </div>
       </div>
-      <div class="col-lg-7">
-        <dl class="ficha-peca" style="border-top-color:var(--papel)">
+      <div class="col-lg-5">
+        <figure class="retrato-lateral">
+          <img src="assets/fotos/retrato-frei-galvao.svg" alt="Retrato de Frei Galvão">
+          <figcaption>Retrato gerado com IA a partir de referências históricas.</figcaption>
+        </figure>
+        <dl class="ficha-peca">
           <div><dt>Quem foi</dt><dd>Frade franciscano, fundador do Recolhimento da Luz, em São Paulo</dd></div>
           <div><dt>Canonização</dt><dd>11 de maio de 2007, por Bento XVI</dd></div>
           <div><dt>Elo com Jaú</dt><dd>Potunduva, distrito às margens do Tietê</dd></div>
@@ -164,7 +162,7 @@
 <footer>
   <div class="container">
     <p class="marca">Histór<span>.IA</span></p>
-    <p>Foto do Jahú: Marco Aurélio Esparz, Wikimedia Commons, CC BY-SA. Tradição religiosa é apresentada como tradição, não como fato.</p>
+    <p>Foto de João Ribeiro de Barros: Wikimedia Commons. Retrato gerado com IA a partir de referências históricas. Tradição religiosa é apresentada como tradição, não como fato.</p>
   </div>
 </footer>
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>

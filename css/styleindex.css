@@ -82,7 +82,10 @@ a:focus-visible,.btn:focus-visible,.nav-link:focus-visible,summary:focus-visible
 .kicker::after{content:"";flex:1;height:1px;background:linear-gradient(to right,var(--linha),transparent)}
 .secao-azul .kicker{color:var(--amarelo)}
 .intro{color:var(--mute);font-size:1.16rem;margin-bottom:2.4rem}
-.secao-azul .intro{color:#cdd9e6}
+.secao-azul .intro{color:#dbe6f2}
+.secao-azul details.mais summary{color:var(--amarelo)}
+.secao-azul details.mais p{color:#f3ead3}
+.secao-azul a{color:var(--amarelo)}
 /* números de manchete */
 .numeros{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1rem;margin:0 0 2.6rem}
 .numero{border:1px solid var(--linha);background:var(--cartao);padding:1.2rem 1.2rem 1rem;
