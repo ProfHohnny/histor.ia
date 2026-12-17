@@ -10,7 +10,7 @@
   var PERSONAS = {
     joao: {
       id: 'joao', nome: 'João Ribeiro de Barros', curto: 'João Ribeiro de Barros', papel: 'Comandante e aviador · Jaú, 1900–1947',
-      cor: '#b42318', foto: 'https://upload.wikimedia.org/wikipedia/commons/8/8a/JoaoRibeirodeBarros.jpg', fotoAlt: 'Retrato de João Ribeiro de Barros', fotoCredito: 'Foto: Wikimedia Commons',
+      cor: '#b42318', foto: 'assets/fotos/joao-ribeiro-estatua-1953.svg', fotoAlt: 'Escultura em bronze de João Ribeiro de Barros', fotoCredito: 'Escultura em bronze do monumento de 1953, Praça Siqueira Campos · foto de José Reynaldo da Fonseca, CC BY 2.5, via Wikimedia Commons',
       nascimento: 1900, morte: 1947, epoca: 'Brasil da Primeira República e década de 1920',
       perspectiva: 'Aviador jauense. Foi adolescente durante a Primeira Guerra Mundial e adulto durante o período entre guerras. Não participou da guerra segundo as fontes disponíveis; não invente lembranças, opiniões ou experiências pessoais.',
       voz: { rate: 1.0, pitch: 1.0 },
@@ -21,7 +21,7 @@
     },
     frei: {
       id: 'frei', nome: 'Frei Galvão', curto: 'Frei Galvão', papel: 'Frei Antônio de Sant’Anna Galvão · Guaratinguetá, 1739 – São Paulo, 1822',
-      cor: '#b07d2b', foto: 'assets/fotos/retrato-frei-galvao.svg', fotoAlt: 'Retrato de Frei Galvão', fotoCredito: 'Retrato gerado com IA a partir de referências históricas',
+      cor: '#b07d2b', foto: 'assets/fotos/frei-galvao-pintura-1850.svg', fotoAlt: 'Frei Galvão em pintura de artista desconhecido, cerca de 1850', fotoCredito: 'Pintura de artista desconhecido, c. 1850 · domínio público, via Wikimedia Commons',
       nascimento: 1739, morte: 1822, epoca: 'Brasil colonial e período da Independência',
       perspectiva: 'Frade franciscano nascido em Guaratinguetá e atuante sobretudo em São Paulo. Morreu em 1822; Jaú foi fundada em 1853, depois de sua morte. A ligação local mais tardia com Potunduva deve ser tratada como memória e tradição posterior, nunca como experiência pessoal dele.',
       voz: { rate: 0.92, pitch: 0.9 },

@@ -9,11 +9,13 @@
   <link href="css/styleindex.css?v=jornal3" rel="stylesheet">
   <link href="css/museu.css?v=jornal3" rel="stylesheet">
   <script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer@3.5.0/dist/model-viewer.min.js"></script>
+  <link rel="icon" type="image/svg+xml" href="assets/simbolos/marca.svg">
+  <link href="css/museu-moderno.css?v=museu1" rel="stylesheet">
 </head>
 <body>
 <nav class="navbar navbar-expand-lg sticky-top" aria-label="Navegação principal">
   <div class="container">
-    <a class="navbar-brand marca" href="index.html">Histór<span>.IA</span></a>
+    <a class="navbar-brand marca" href="index.html"><img src="assets/simbolos/marca.svg" alt="">Histór<span>.IA</span></a>
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu" aria-controls="menu" aria-expanded="false" aria-label="Abrir menu"><span class="navbar-toggler-icon"></span></button>
     <div class="collapse navbar-collapse" id="menu">
       <ul class="navbar-nav ms-auto">
@@ -33,6 +35,10 @@
       <h1 class="nome">Museu</h1>
       <p class="lema">Um avião vermelho e um santo</p>
     </div>
+    <div class="hero-parede" aria-label="Peças do acervo">
+      <div><b>01</b><span>hidroavião Jahú · 1927</span></div>
+      <div><b>02</b><span>Frei Galvão · 1739–1822</span></div>
+    </div>
     <div class="row texto">
       <div class="col-lg-7">
         <p class="titulo sinal">Duas peças que contam Jaú inteira.</p>
@@ -50,16 +56,16 @@
 
 <section class="secao" id="acervo">
   <div class="container">
-    <p class="kicker">§ I · O acervo</p>
+    <p class="kicker">01 — O acervo</p>
     <h2>Escolha a peça</h2>
     <div class="row g-4">
       <div class="col-lg-6"><a class="acervo-card" href="#sala-jahu">
-        <div class="corpo"><span class="selo-peca">Peça 01 · 1927</span>
+        <div class="corpo"><img class="ico-peca" src="assets/simbolos/ico-moderno-hidroaviao.svg" alt=""><br><span class="selo-peca">Peça 01 · 1927</span>
           <h3>Hidroavião Jahú</h3>
           <p>Savoia-Marchetti S.55. Cruzou o Atlântico Sul com João Ribeiro de Barros.</p></div>
       </a></div>
       <div class="col-lg-6"><a class="acervo-card" href="#sala-galvao">
-        <div class="corpo"><span class="selo-peca">Peça 02 · 1739–1822</span>
+        <div class="corpo"><img class="ico-peca" src="assets/simbolos/ico-moderno-vozes.svg" alt=""><br><span class="selo-peca">Peça 02 · 1739–1822</span>
           <h3>Frei Galvão</h3>
           <p>O primeiro santo brasileiro e o elo dele com Potunduva.</p></div>
       </a></div>
@@ -69,7 +75,7 @@
 
 <section class="secao secao-clara" id="sala-jahu">
   <div class="container">
-    <p class="kicker">§ II · Peça 01</p>
+    <p class="kicker">02 — Peça 01</p>
     <h2>Hidroavião Jahú</h2>
     <p class="intro">Vermelho, casco duplo, nome da cidade natal do piloto.</p>
     <div class="row g-5 align-items-start">
@@ -81,8 +87,8 @@
       </div>
       <div class="col-lg-5">
         <figure class="retrato-lateral">
-          <img src="https://upload.wikimedia.org/wikipedia/commons/8/8a/JoaoRibeirodeBarros.jpg" alt="Retrato de João Ribeiro de Barros">
-          <figcaption>João Ribeiro de Barros, o piloto. Foto: Wikimedia Commons.</figcaption>
+          <img src="assets/fotos/joao-ribeiro-estatua-1953.svg" alt="Escultura em bronze de João Ribeiro de Barros no monumento da Praça Siqueira Campos, em Jaú">
+          <figcaption>João Ribeiro de Barros em escultura de bronze do monumento de 1953, na Praça Siqueira Campos, em Jaú · foto de José Reynaldo da Fonseca, CC BY 2.5, via Wikimedia Commons.</figcaption>
         </figure>
         <div class="numeros" style="grid-template-columns:1fr 1fr">
           <div class="numero"><b>1927</b><span>travessia do Atlântico</span></div>
@@ -103,7 +109,7 @@
 
 <section class="secao secao-azul" id="sala-galvao">
   <div class="container">
-    <p class="kicker">§ III · Peça 02</p>
+    <p class="kicker">03 — Peça 02</p>
     <h2>Frei Galvão</h2>
     <p class="intro">O santo que a tradição coloca em dois lugares ao mesmo tempo.</p>
     <div class="row g-5 align-items-start">
@@ -115,8 +121,8 @@
       </div>
       <div class="col-lg-5">
         <figure class="retrato-lateral">
-          <img src="assets/fotos/retrato-frei-galvao.svg" alt="Retrato de Frei Galvão">
-          <figcaption>Retrato gerado com IA a partir de referências históricas.</figcaption>
+          <img src="assets/fotos/frei-galvao-pintura-1850.svg" alt="Frei Galvão em pintura de artista desconhecido, cerca de 1850">
+          <figcaption>Frei Galvão em pintura de artista desconhecido, c. 1850 · domínio público, via Wikimedia Commons.</figcaption>
         </figure>
         <dl class="ficha-peca">
           <div><dt>Quem foi</dt><dd>Frade franciscano, fundador do Recolhimento da Luz, em São Paulo</dd></div>
@@ -133,7 +139,7 @@
 
 <section class="secao" id="visite">
   <div class="container">
-    <p class="kicker">§ IV · Fora da tela</p>
+    <p class="kicker">04 — Fora da tela</p>
     <h2>Visite de verdade</h2>
     <div>
       <div class="rota"><div><h3>Museu Municipal José Raphael Toscano</h3>
@@ -146,14 +152,14 @@
 
 <section class="secao secao-clara" id="explorar">
   <div class="container">
-    <p class="kicker">§ V · Continue</p>
+    <p class="kicker">05 — Continue</p>
     <h2>Três caminhos</h2>
     <div>
-      <div class="rota"><div><h3>Jogos</h3><p>Pilote o Jahú ou viva o Milagre de Potunduva.</p></div>
+      <div class="rota"><div class="com-ico"><img class="ico-rota" src="assets/simbolos/ico-moderno-hidroaviao.svg" alt=""><div><h3>Jogos</h3><p>Pilote o Jahú ou viva o Milagre de Potunduva.</p></div></div>
         <a class="btn btn-linha" href="jogos.html">Jogar</a></div>
-      <div class="rota"><div><h3>A história de Jaú</h3><p>A cidade em manchetes, de 1853 até hoje.</p></div>
+      <div class="rota"><div class="com-ico"><img class="ico-rota" src="assets/simbolos/ico-moderno-peixe.svg" alt=""><div><h3>A história de Jaú</h3><p>A cidade em manchetes, de 1853 até hoje.</p></div></div>
         <a class="btn btn-linha" href="index.html">Ler</a></div>
-      <div class="rota"><div><h3>Vozes de Jahu</h3><p>Converse com João e Frei Galvão, recriados com IA.</p></div>
+      <div class="rota"><div class="com-ico"><img class="ico-rota" src="assets/simbolos/ico-moderno-vozes.svg" alt=""><div><h3>Vozes de Jahu</h3><p>Converse com João e Frei Galvão, recriados com IA.</p></div></div>
         <a class="btn btn-linha" href="vozes.html">Conversar</a></div>
     </div>
   </div>
@@ -161,8 +167,9 @@
 </main>
 <footer>
   <div class="container">
-    <p class="marca">Histór<span>.IA</span></p>
-    <p>Foto de João Ribeiro de Barros: Wikimedia Commons. Retrato gerado com IA a partir de referências históricas. Tradição religiosa é apresentada como tradição, não como fato.</p>
+    <p class="marca"><img src="assets/simbolos/marca.svg" alt="">Histór<span>.IA</span></p>
+    <p>Imagens: escultura de João Ribeiro de Barros, foto de José Reynaldo da Fonseca (CC BY 2.5, via Wikimedia Commons); Frei Galvão em pintura de artista desconhecido, c. 1850 (domínio público, via Wikimedia Commons). Tradição religiosa é apresentada como tradição, não como fato.</p>
+    <div class="rodape-meta"><span>Museu virtual de Jaú · SP</span><span>22°17′S · 48°34′W</span><span>2026</span></div>
   </div>
 </footer>
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>

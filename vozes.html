@@ -8,11 +8,13 @@
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
   <link href="css/styleindex.css?v=jornal3" rel="stylesheet">
   <link href="css/vozes.css?v=jornal3" rel="stylesheet">
+  <link rel="icon" type="image/svg+xml" href="assets/simbolos/marca.svg">
+  <link href="css/museu-moderno.css?v=museu1" rel="stylesheet">
 </head>
 <body>
 <nav class="navbar navbar-expand-lg sticky-top" aria-label="Navegação principal">
   <div class="container">
-    <a class="navbar-brand marca" href="index.html">Histór<span>.IA</span></a>
+    <a class="navbar-brand marca" href="index.html"><img src="assets/simbolos/marca.svg" alt="">Histór<span>.IA</span></a>
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu" aria-controls="menu" aria-expanded="false" aria-label="Abrir menu"><span class="navbar-toggler-icon"></span></button>
     <div class="collapse navbar-collapse" id="menu">
       <ul class="navbar-nav ms-auto">
@@ -32,6 +34,7 @@
       <h1 class="nome">Vozes</h1>
       <p class="lema">Pergunte a quem viveu a história</p>
     </div>
+    <figure class="hero-obra dupla"><img src="assets/fotos/joao-ribeiro-estatua-1953.svg" alt="Escultura em bronze de João Ribeiro de Barros no monumento da Praça Siqueira Campos, em Jaú"><img src="assets/fotos/frei-galvao-pintura-1850.svg" alt="Frei Galvão em pintura de artista desconhecido, cerca de 1850"><figcaption>João Ribeiro de Barros em escultura de bronze do monumento de 1953, na Praça Siqueira Campos, e Frei Galvão em pintura de artista desconhecido, c. 1850</figcaption></figure>
     <div class="row texto">
       <div class="col-lg-7">
         <p class="titulo sinal">João e Frei Galvão respondem. Com fonte, sem inventar.</p>
@@ -53,12 +56,12 @@
           <button type="button" role="tab" class="persona-aba" data-p="frei" aria-selected="false"><strong>Frei Galvão</strong><small>Frade franciscano · 1739–1822</small></button>
         </div>
         <div class="palco-foto" id="palco">
-          <img id="fotoPersona" src="https://upload.wikimedia.org/wikipedia/commons/8/8a/JoaoRibeirodeBarros.jpg" alt="Retrato de João Ribeiro de Barros">
+          <img id="fotoPersona" src="assets/fotos/joao-ribeiro-estatua-1953.svg" alt="Escultura em bronze de João Ribeiro de Barros">
           <span class="selo-ia">Recriação com IA</span>
           <div class="onda" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
           <div class="legenda-fala" id="legenda"></div>
         </div>
-        <p class="modelo-info" id="fotoCredito">Foto: Wikimedia Commons</p>
+        <p class="modelo-info" id="fotoCredito">Escultura em bronze do monumento de 1953, Praça Siqueira Campos · foto de José Reynaldo da Fonseca, CC BY 2.5, via Wikimedia Commons</p>
         <div class="controles-voz">
           <label class="ctl"><input type="checkbox" id="falarResp" checked> Ouvir as respostas</label>
           <label class="ctl">Velocidade <input type="range" id="vel" min="0.7" max="1.3" step="0.05" value="1" aria-label="Velocidade da fala"></label>
@@ -91,7 +94,7 @@
 
 <section class="secao" id="como">
   <div class="container">
-    <p class="kicker">§ I · Como funciona</p>
+    <p class="kicker">01 — Como funciona</p>
     <h2>Grátis, sem servidor</h2>
     <p class="intro">A conversa roda no seu navegador, a partir das biografias reunidas. Sem conta, sem custo, e a pergunta não sai do aparelho no modo local.</p>
     <div class="row gx-5">
@@ -124,8 +127,9 @@
 </main>
 <footer>
   <div class="container">
-    <p class="marca">Histór<span>.IA</span></p>
+    <p class="marca"><img src="assets/simbolos/marca.svg" alt="">Histór<span>.IA</span></p>
     <p>Recriações com IA podem conter erros. Para trabalho escolar, confira as fontes de cada resposta.</p>
+    <div class="rodape-meta"><span>Museu virtual de Jaú · SP</span><span>22°17′S · 48°34′W</span><span>2026</span></div>
   </div>
 </footer>
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>

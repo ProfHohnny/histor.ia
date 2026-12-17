@@ -1,0 +1,345 @@
+/* =====================================================================
+   Histór.IA — "Galeria aberta" (17/12/2026)
+   Museu moderno: antiguidade no conteúdo, modernidade na linguagem.
+   Referências: Rijksmuseum (imagem primeiro, tipografia em escala),
+   British Museum / MoMA (navegação institucional clara, respiro),
+   MASP (diálogo passado–presente, vão livre, vermelho como estrutura).
+   Sem identidade pessoal do portfólio: nada de rosa-cruz, compasso,
+   fases da lua, carimbo ou pergaminho. Parede de galeria, tinta,
+   vermelho do Jahú e a peça/foto como protagonista.
+   Carregado por último: sobrescreve as camadas anteriores sem tocar
+   em estrutura, textos nem JS.
+   ===================================================================== */
+@import url("https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=Newsreader:ital,opsz,wght@1,6..72,400;1,6..72,500&display=swap");
+:root{
+  --galeria:#faf8f3; --parede:#f0ece1; --branco-puro:#fff;
+  --tinta:#161513; --sala-escura:#1b1a17;
+  --cinza:#55524b; --cinza-claro:#a8a49a;
+  --linha2:#d9d3c5; --vermelho-jahu:#c8102e; --vermelho-escuro:#9c0c24;
+  /* remapeia variáveis das camadas anteriores */
+  --papel:var(--galeria); --papel-2:var(--parede); --cartao:var(--branco-puro);
+  --noite:var(--tinta); --azul:var(--tinta);
+  --vermelho:var(--vermelho-jahu); --amarelo:#e7e0cf;
+  --off:var(--galeria); --branco:var(--branco-puro);
+  --mute:var(--cinza); --linha:var(--linha2); --linha-fraca:#e6e1d4;
+  --ferro:var(--cinza-claro); --dormente:var(--linha2);
+  --bs-body-font-family:"Archivo",system-ui,sans-serif;
+  --bs-body-color:var(--tinta); --bs-body-bg:var(--galeria);
+  --bs-link-color:var(--vermelho-jahu); --bs-link-hover-color:var(--tinta);
+}
+html,body{overflow-x:clip}
+body{background:var(--galeria);color:var(--tinta);font-size:1.05rem;line-height:1.65}
+body::after{display:none}
+::selection{background:var(--vermelho-jahu);color:#fff}
+.container{max-width:1240px}
+h1,h2,h3,.sinal{font-family:"Archivo",system-ui,sans-serif;color:var(--tinta);letter-spacing:-.025em}
+h2{font-weight:800;font-size:clamp(2.5rem,5.2vw,4.1rem);line-height:1.0;margin-bottom:1rem}
+h3{font-weight:700}
+a:focus-visible,.btn:focus-visible,.nav-link:focus-visible,summary:focus-visible{
+  outline:3px solid var(--vermelho-jahu);outline-offset:3px}
+.mono{font-family:"Archivo",sans-serif}
+
+/* ---------- navegação institucional ---------- */
+.navbar{background:rgba(250,248,243,.94);backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--linha2);padding:.8rem 0}
+.navbar .marca{font-family:"Archivo",sans-serif;font-weight:800;font-size:1.45rem;
+  letter-spacing:-.03em;color:var(--tinta);display:inline-flex;align-items:center;gap:.6rem}
+.navbar .marca{gap:0}.navbar .marca img{width:30px;height:30px;margin-right:.6rem}
+.navbar .marca span{color:var(--vermelho-jahu)}
+.navbar .nav-link{font-family:"Archivo",sans-serif;font-size:1rem;font-weight:600;
+  letter-spacing:0;text-transform:none;color:var(--cinza);padding:.5rem .95rem;border:0}
+.navbar .nav-link:hover{color:var(--tinta);border-color:transparent}
+.navbar .nav-link.active{background:transparent;color:var(--tinta);
+  box-shadow:inset 0 -3px 0 var(--vermelho-jahu);border-radius:0}
+.navbar-toggler{border-color:var(--linha2)}
+.navbar-toggler-icon{filter:none}
+
+/* ---------- botões ---------- */
+.btn{font-weight:700;border-radius:999px;padding:.85rem 1.9rem}
+.btn:hover{transform:translateY(-2px);box-shadow:0 14px 28px rgba(22,21,19,.18)}
+.btn-azul{background:var(--vermelho-jahu);border:2px solid var(--vermelho-jahu);color:#fff}
+.btn-azul:hover,.btn-azul:focus-visible{background:var(--vermelho-escuro);border-color:var(--vermelho-escuro);color:#fff}
+.btn-linha{background:transparent;border:2px solid var(--tinta);color:var(--tinta)}
+.btn-linha:hover,.btn-linha:focus-visible{background:var(--tinta);color:#fff}
+
+/* ---------- abertura: nome em escala + obra protagonista ---------- */
+.abertura{background:var(--galeria);color:var(--tinta);border-bottom:1px solid var(--linha2);
+  padding:3.6rem 0 4.4rem}
+.abertura::after,.abertura::before{display:none}
+.edicao{font-family:"Archivo",sans-serif;font-size:.82rem;font-weight:600;
+  letter-spacing:.18em;text-transform:uppercase;color:var(--cinza);
+  border-block:1px solid var(--linha2);padding:.7rem 0;margin-bottom:2.6rem}
+.placa-estacao .nome{font-size:clamp(4.6rem,14vw,11rem);font-weight:850;line-height:.92;
+  letter-spacing:-.045em;color:var(--tinta)}
+.placa-estacao .lema{background:transparent;color:var(--cinza);box-shadow:none;
+  font-family:"Newsreader",Georgia,serif;font-style:italic;font-weight:500;
+  font-size:clamp(1.35rem,2.8vw,1.9rem);letter-spacing:0;transform:none;padding:0;margin-top:1rem}
+.hero-obra{margin:2.8rem 0 0}
+.hero-obra img{width:100%;aspect-ratio:21/9;object-fit:cover;object-position:center 38%;
+  display:block;background:var(--parede)}
+.hero-obra figcaption{display:flex;align-items:center;gap:.6rem;margin-top:.8rem;
+  font-size:.92rem;color:var(--cinza)}
+.hero-obra figcaption::before{content:"";width:9px;height:9px;background:var(--vermelho-jahu);flex:none}
+.abertura .texto{margin-top:2.8rem}
+.abertura .titulo{color:var(--tinta);font-weight:750}
+.abertura .lead{color:var(--cinza)}
+.abertura .btn-linha{border-color:var(--tinta);color:var(--tinta)}
+.abertura .btn-linha:hover,.abertura .btn-linha:focus-visible{background:var(--tinta);color:#fff}
+@media(max-width:700px){.hero-obra img{aspect-ratio:4/3}}
+
+/* faixa de marcos (estática, legível) */
+.marquee{border-bottom:1px solid var(--linha2);overflow:hidden;padding:1rem 0;
+  white-space:normal;background:var(--branco-puro)}
+.marquee-track{display:block;text-align:center;font-family:"Archivo",sans-serif;
+  font-size:.88rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--cinza);animation:none;line-height:2}
+.marquee-track b{color:var(--tinta);font-weight:800}
+.marquee-track span{margin:0 .9rem;color:var(--vermelho-jahu);font-size:.88rem}
+
+/* ---------- seções: salas da galeria ---------- */
+.secao{background:var(--galeria);padding:5.5rem 0}
+.secao::before{display:none}
+.secao-clara{background:var(--parede);border-block:1px solid var(--linha-fraca)}
+.secao-azul{background:var(--sala-escura);color:#f2efe6}
+.secao-azul h2,.secao-azul h3{color:#fff}
+.secao-azul .intro{color:#c9c4b6}
+.secao-azul details.mais summary{color:#ff8296}
+.secao-azul details.mais p{color:#f2efe6}
+.secao-azul a{color:#ff8296}
+.kicker{font-family:"Archivo",sans-serif;font-size:.85rem;font-weight:700;
+  letter-spacing:.2em;text-transform:uppercase;color:var(--vermelho-jahu);margin-bottom:1rem}
+.kicker::after{background:var(--linha2)}
+.secao-azul .kicker{color:#ff8296}
+.intro{color:var(--cinza);font-size:1.18rem}
+
+/* números: dado de parede, sem cartão */
+.numeros{gap:2rem}
+.numero{border:0;border-top:4px solid var(--tinta);background:transparent;
+  box-shadow:none;padding:1.1rem 0 0}
+.numero b{font-family:"Archivo",sans-serif;font-weight:850;letter-spacing:-.03em;
+  font-size:clamp(2.6rem,4.6vw,3.8rem);color:var(--tinta)}
+.numero span{font-family:"Archivo",sans-serif;font-size:.92rem;letter-spacing:0;
+  text-transform:none;color:var(--cinza)}
+.trecho{border-top:2px solid var(--tinta)}
+.trecho p{color:var(--cinza)}
+.secao-azul .trecho p{color:#c9c4b6}
+details.mais summary{color:var(--vermelho-jahu);font-family:"Archivo",sans-serif;
+  letter-spacing:.04em}
+
+/* personalidades: retrato protagonista */
+.perfil{background:var(--branco-puro);border:1px solid var(--linha-fraca);box-shadow:none;
+  border-radius:4px}
+.perfil:hover{transform:translateY(-4px);box-shadow:0 22px 44px rgba(22,21,19,.12)}
+.perfil img{height:380px;filter:saturate(.88) contrast(1.02);border-bottom:0}
+.perfil .corpo{padding:1.8rem}
+.perfil .nome{font-weight:800}
+.perfil .datas{font-family:"Archivo",sans-serif;letter-spacing:.06em;color:var(--vermelho-jahu)}
+.perfil p{color:var(--cinza)}
+.credito{font-family:"Archivo",sans-serif;color:var(--cinza-claro)}
+.quadro{border-top:2px solid var(--tinta)}
+.quadro .linha-q{border-bottom:1px solid var(--linha-fraca);padding:1.3rem 0}
+.quadro dt{font-family:"Archivo",sans-serif;font-weight:700}
+.quadro dt small{color:var(--cinza)}
+.quadro dd{color:var(--cinza)}
+
+/* Potunduva: sala escura */
+.potunduva .apelido{font-family:"Newsreader",Georgia,serif;font-style:italic;
+  font-weight:500;color:#e7e0cf}
+.dados{border-top:2px solid #f2efe6}
+.dados div{border-bottom:1px solid rgba(242,239,230,.22)}
+.dados dt{font-family:"Archivo",sans-serif;color:#ff8296}
+.dados dd{color:#f2efe6}
+
+/* linha do tempo: eixo limpo, ano em escala */
+.viagem{max-width:920px;border-left:2px solid var(--linha2);padding-left:2rem}
+.parada{grid-template-columns:9rem 1fr;gap:0 2rem;position:relative}
+.parada::before{content:"";position:absolute;left:calc(-2rem - 7px);top:.55rem;
+  width:12px;height:12px;border-radius:50%;background:var(--galeria);
+  border:3px solid var(--cinza-claro)}
+.parada.destaque::before{background:var(--vermelho-jahu);border-color:var(--vermelho-jahu)}
+.parada .trilho{display:none}
+.placa-ano{background:transparent;color:var(--tinta);box-shadow:none;padding:0;
+  font-family:"Archivo",sans-serif;font-weight:850;font-size:1.5rem;letter-spacing:-.02em}
+.parada.destaque .placa-ano{background:transparent;color:var(--vermelho-jahu)}
+.parada .corpo{padding-bottom:2.4rem}
+.parada .corpo p{color:var(--cinza)}
+@media(max-width:600px){
+  .viagem{padding-left:1.4rem}
+  .parada{grid-template-columns:1fr;gap:.2rem}
+  .parada .ano{justify-self:start}
+  .parada::before{left:calc(-1.4rem - 7px)}
+}
+
+/* rotas: índice de salas */
+.rota{border-bottom:1px solid var(--linha2);padding:1.8rem .6rem;transition:background .2s}
+.rota:first-child{border-top:2px solid var(--tinta)}
+.rota:hover{background:var(--branco-puro)}
+.rota h3{font-weight:800}
+.rota p{color:var(--cinza)}
+.rota .ico-rota{width:48px;height:48px;flex:none}
+.rota .com-ico{display:flex;gap:1.2rem;align-items:center}
+
+/* ---------- museu: acervo e vitrine 3D ---------- */
+.acervo-card{background:var(--branco-puro);border:1px solid var(--linha-fraca);
+  box-shadow:none;border-radius:4px}
+.acervo-card:hover{transform:translateY(-4px);box-shadow:0 22px 44px rgba(22,21,19,.12)}
+.acervo-card .corpo{padding:2rem}
+.acervo-card p{color:var(--cinza)}
+.acervo-card .ico-peca{width:64px;height:64px;margin-bottom:1rem}
+.selo-peca{background:transparent;color:var(--vermelho-jahu);box-shadow:none;
+  font-family:"Archivo",sans-serif;font-weight:700;letter-spacing:.14em;
+  padding:0;transform:none}
+.visor-3d{background:#211f1c;border:0;border-radius:24px;box-shadow:none;overflow:hidden}
+.visor-rotulo{color:#f2efe6;border-bottom:1px solid rgba(242,239,230,.16);
+  font-family:"Archivo",sans-serif;font-weight:600;letter-spacing:.12em;padding:1rem 1.4rem}
+.visor-3d model-viewer{--progress-bar-color:var(--vermelho-jahu)}
+.retrato-lateral{background:var(--branco-puro);border:1px solid var(--linha-fraca);
+  box-shadow:none;border-radius:4px}
+.retrato-lateral img{filter:saturate(.88)}
+.retrato-lateral figcaption{border-top:1px solid var(--linha-fraca);
+  font-family:"Archivo",sans-serif;color:var(--cinza)}
+.ficha-peca{border-top:2px solid var(--tinta)}
+.ficha-peca div{border-bottom:1px solid var(--linha-fraca)}
+.ficha-peca dt{font-family:"Archivo",sans-serif;color:var(--vermelho-jahu)}
+.ficha-peca dd{color:var(--cinza)}
+.secao-azul .ficha-peca{border-top-color:#f2efe6}
+.secao-azul .ficha-peca div{border-bottom-color:rgba(242,239,230,.2)}
+.secao-azul .ficha-peca dt{color:#ff8296}
+.secao-azul .ficha-peca dd{color:#f2efe6}
+
+/* ---------- jogos: sala de experiência ---------- */
+.jogo{background:var(--sala-escura);color:#f2efe6;border:0;border-radius:24px;
+  box-shadow:none;padding:1.2rem}
+.hud .rotulo{font-family:"Archivo",sans-serif;font-size:.85rem;letter-spacing:.1em;
+  text-transform:uppercase;color:#a8a49a}
+.hud .valor{font-family:"Archivo",sans-serif;font-weight:800;color:#fff}
+.barra{border-radius:999px;background:rgba(242,239,230,.18)}
+.barra i{background:#f2efe6;border-radius:999px}
+.barra i.baixo{background:var(--vermelho-jahu)}
+.barra.prog i{background:var(--vermelho-jahu)}
+.palco{border-radius:16px;border:0}
+.tela-cheia{background:rgba(18,17,15,.92)}
+.tela-cheia .caixa h3{font-family:"Archivo",sans-serif;font-weight:800;color:#fff}
+.tela-cheia .btn-azul{background:var(--vermelho-jahu);border-color:var(--vermelho-jahu);color:#fff}
+.tela-cheia .btn-azul:hover,.tela-cheia .btn-azul:focus-visible{
+  background:var(--vermelho-escuro);border-color:var(--vermelho-escuro);color:#fff}
+.btn-linha-clara{border-color:rgba(242,239,230,.55);color:#f2efe6}
+.btn-linha-clara:hover,.btn-linha-clara:focus-visible{background:#f2efe6;color:var(--tinta)}
+kbd{background:#f2efe6;color:var(--tinta);border-radius:6px;font-family:"Archivo",sans-serif}
+.placar{border-top:2px solid #f2efe6}
+.placar div{border-bottom:1px solid rgba(242,239,230,.25)}
+.placar .total{font-family:"Archivo",sans-serif;font-weight:850;color:#ff8296}
+.link-discreto,.dica-teclas{color:#a8a49a}
+.toque button{background:var(--vermelho-jahu);color:#fff;border-radius:999px;
+  font-family:"Archivo",sans-serif}
+.descoberta{background:rgba(18,17,15,.9);color:#fff;border-radius:999px;
+  font-family:"Archivo",sans-serif;letter-spacing:.1em}
+.diario{background:#fff;color:var(--tinta);border-left:6px solid var(--vermelho-jahu);
+  border-radius:0 16px 16px 0}
+.diario strong{font-family:"Archivo",sans-serif;color:var(--vermelho-jahu)}
+.entrada h4{font-family:"Archivo",sans-serif;color:#fff}
+.entrada p{color:#c9c4b6}
+.regras{border-top:2px solid var(--tinta)}
+.regras li{border-bottom:1px solid var(--linha-fraca)}
+.regras strong{font-family:"Archivo",sans-serif}
+.pontuacao{border-top:2px solid var(--tinta)}
+.pontuacao div{border-bottom:1px solid var(--linha-fraca)}
+.pontuacao dt{font-family:"Archivo",sans-serif}
+.pendente{font-family:"Archivo",sans-serif;font-size:.9rem;letter-spacing:.08em;
+  text-transform:uppercase;color:var(--cinza)}
+.dica{color:var(--cinza)}
+.ficha-titulo{font-family:"Archivo",sans-serif;font-weight:800}
+.vn-palco{border-radius:24px;border:0;box-shadow:0 24px 48px rgba(22,21,19,.16)}
+.vn-palco:focus-visible{box-shadow:0 0 0 4px var(--vermelho-jahu)}
+
+/* ---------- vozes: conversa como visita guiada ---------- */
+.vozes-grid>*{min-width:0}
+.persona-aba{background:var(--branco-puro);border:1px solid var(--linha2);
+  border-radius:16px;color:var(--tinta);padding:1rem 1.1rem}
+.persona-aba strong{font-family:"Archivo",sans-serif;font-weight:750}
+.persona-aba small{color:var(--cinza)}
+.persona-aba:hover{border-color:var(--tinta)}
+.persona-aba.on{background:var(--tinta);border-color:var(--tinta);color:#fff}
+.persona-aba.on small{color:#c9c4b6}
+.palco-foto{--cor:var(--vermelho-jahu);border:0;border-radius:24px;box-shadow:none;
+  background:var(--parede)}
+.palco-foto.falando{box-shadow:0 0 0 4px var(--vermelho-jahu)}
+.palco-foto img{filter:saturate(.88) contrast(1.02)}
+.selo-ia{background:var(--vermelho-jahu);color:#fff;box-shadow:none;border-radius:999px;
+  font-family:"Archivo",sans-serif;transform:none;padding:.35rem .95rem}
+.onda{background:rgba(18,17,15,.8);border-radius:999px}
+.onda i{background:#fff}
+.legenda-fala{background:rgba(18,17,15,.92);color:#fff;border-radius:16px}
+.modelo-info{color:var(--cinza);font-family:"Archivo",sans-serif}
+.ctl input[type="range"]{accent-color:var(--vermelho-jahu)}
+.ctl select{border:1px solid var(--linha2);border-radius:999px;background:#fff;color:var(--tinta)}
+.btn-mini{border:1.5px solid var(--tinta);color:var(--tinta);border-radius:999px;padding:.3rem 1rem}
+.btn-mini:hover,.btn-mini:focus-visible{background:var(--tinta);color:#fff}
+.chat{background:var(--branco-puro);border:1px solid var(--linha-fraca);border-radius:24px;
+  box-shadow:0 24px 48px rgba(22,21,19,.08);padding:1.4rem}
+.chat-topo{border-bottom:1px solid var(--linha-fraca)}
+.chat-topo strong{font-family:"Archivo",sans-serif;font-weight:800}
+.chat-topo span{color:var(--cinza)}
+.badge-modo{background:var(--parede);border:1px solid var(--linha2);color:var(--tinta);
+  border-radius:999px;font-family:"Archivo",sans-serif}
+.badge-modo.online{background:var(--tinta);color:#fff}
+.aviso-ia{color:var(--cinza)}
+.msg{border:0;border-radius:18px;background:var(--parede)}
+.msg-user{background:var(--tinta);color:#fff}
+.msg-nome{color:var(--vermelho-jahu);font-family:"Archivo",sans-serif}
+.msg-user .msg-nome{color:#ff8296}
+.msg-aviso{color:var(--cinza)}
+.msg-fontes summary{color:var(--vermelho-jahu)}
+.tag{border:1px solid var(--linha2);border-radius:999px;font-family:"Archivo",sans-serif}
+.pontos i{background:var(--vermelho-jahu)}
+.chip{border:1px solid var(--linha2);color:var(--tinta);border-radius:999px;background:#fff}
+.chip:hover{border-color:var(--vermelho-jahu);color:var(--vermelho-jahu)}
+.chat-form{border-top:1px solid var(--linha-fraca)}
+.chat-form textarea{border:1.5px solid var(--linha2);border-radius:16px;background:#fff;
+  color:var(--tinta);min-width:0}
+.btn-mic{border:1.5px solid var(--tinta);border-radius:50%;color:var(--tinta)}
+.btn-mic.on{background:var(--vermelho-jahu);border-color:var(--vermelho-jahu);color:#fff}
+.chat-status{color:var(--cinza)}
+.chat-status.erro{color:var(--vermelho-jahu)}
+details.config{border:1px solid var(--linha-fraca);background:#fff;border-radius:16px}
+details.config summary{font-family:"Archivo",sans-serif;font-weight:750}
+.campo input{border:1.5px solid var(--linha2);border-radius:12px;background:#fff}
+.msg-config,.lista-limpa{color:var(--cinza)}
+
+/* ---------- rodapé institucional ---------- */
+footer{background:var(--tinta);color:#a8a49a;border-top:0;padding:4rem 0 3rem;
+  position:relative;overflow:hidden}
+footer .marca{font-family:"Archivo",sans-serif;font-weight:800;font-size:1.7rem;
+  letter-spacing:-.03em;color:#fff;display:flex;align-items:center;gap:.6rem}
+footer .marca{gap:0}footer .marca img{width:32px;height:32px;margin-right:.6rem}
+footer .marca span{color:var(--vermelho-jahu)}
+footer p{max-width:72ch}
+footer a{color:#f2efe6}
+.rodape-meta{display:flex;flex-wrap:wrap;gap:.5rem 2rem;margin-top:2rem;padding-top:1.4rem;
+  border-top:1px solid rgba(242,239,230,.18);font-family:"Archivo",sans-serif;
+  font-size:.85rem;letter-spacing:.12em;text-transform:uppercase;color:#a8a49a}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition:none!important;animation:none!important}
+}
+
+.hero-obra.dupla{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.hero-obra.dupla img{aspect-ratio:4/3;object-position:center 18%}
+.hero-obra.dupla figcaption{grid-column:1/-1}
+
+/* Parede de marcos (substitui a foto grande da abertura) */
+.hero-parede{display:flex;flex-wrap:wrap;gap:2.5rem 4.5rem;margin:2.8rem 0 0;
+  padding:2.2rem 0;border-top:2px solid var(--tinta);border-bottom:1px solid var(--linha-fraca)}
+.hero-parede b{display:block;font-size:clamp(2.6rem,6vw,4.5rem);line-height:1;
+  font-weight:800;letter-spacing:-.02em}
+.hero-parede span{display:block;margin-top:.5rem;color:var(--cinza);
+  font-size:.95rem;max-width:16rem}
+.hero-parede span::before{content:"";display:block;width:9px;height:9px;
+  background:var(--vermelho-jahu);margin-bottom:.6rem}
+@media(max-width:700px){.hero-parede{gap:1.6rem 2.2rem}}
+
+/* Enquadramento dos retratos novos (pintura c.1850 e escultura de 1953) */
+.perfil img{object-position:center 24%}
+.retrato-lateral img{object-position:center 22%}
+.hero-obra.dupla img{object-position:center 24%}
+.palco-foto img{object-position:center 20%}
